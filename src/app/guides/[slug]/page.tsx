@@ -47,12 +47,12 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
         <article className="min-w-0 space-y-6">
           <header className="space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-best">{g.category} · {g.minutes} min de lecture</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-best-text">{g.category} · {g.minutes} min de lecture</p>
             <h1 className="font-display text-4xl font-extrabold uppercase leading-[0.95] text-asphalt-100 sm:text-5xl">{g.title}</h1>
             <p className="text-sm text-asphalt-400">Par la rédaction Ridopti · mis à jour le {formatGuideDate(g.updated)}</p>
           </header>
           <aside className="rounded-2xl border border-best/30 bg-best/5 p-5">
-            <p className="mb-3 font-display text-lg font-bold uppercase tracking-wide text-best">À retenir</p>
+            <p className="mb-3 font-display text-lg font-bold uppercase tracking-wide text-best-text">À retenir</p>
             <ul className="space-y-2 text-asphalt-100">
               {g.keyPoints.map((k) => (
                 <li key={k} className="flex gap-3">

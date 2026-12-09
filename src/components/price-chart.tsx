@@ -66,25 +66,25 @@ export function PriceChart({ points }: { points: { day: string; minTotalCents: n
         >
           {ticks.map((v) => (
             <g key={v}>
-              <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke="#2a2e33" strokeWidth={1} strokeDasharray="2 4" />
-              <text x={W - pad.r + 6} y={y(v) + 4} fill="#8a9099" fontSize={12} className="tabular">
+              <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke="#d3d0ca" strokeWidth={1} strokeDasharray="2 4" />
+              <text x={W - pad.r + 6} y={y(v) + 4} fill="#61656c" fontSize={12} className="tabular">
                 {formatPrice(v)}
               </text>
             </g>
           ))}
           <path d={d} fill="none" stroke="var(--color-best-line)" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
           {/* Point bas annoté (étiquette sélective) */}
-          <circle cx={x(times[minIdx])} cy={y(vMin)} r={4} fill="var(--color-best-line)" stroke="#111315" strokeWidth={2} />
-          <text x={pad.l} y={H - 6} fill="#8a9099" fontSize={12}>
+          <circle cx={x(times[minIdx])} cy={y(vMin)} r={4} fill="var(--color-best-line)" stroke="#ffffff" strokeWidth={2} />
+          <text x={pad.l} y={H - 6} fill="#61656c" fontSize={12}>
             {fmtDay(points[0].day)}
           </text>
-          <text x={W - pad.r} y={H - 6} fill="#8a9099" fontSize={12} textAnchor="end">
+          <text x={W - pad.r} y={H - 6} fill="#61656c" fontSize={12} textAnchor="end">
             {fmtDay(points.at(-1)!.day)}
           </text>
           {h && hover !== null && (
             <g pointerEvents="none">
-              <line x1={x(times[hover])} x2={x(times[hover])} y1={pad.t} y2={H - pad.b} stroke="#a9aeb5" strokeWidth={1} />
-              <circle cx={x(times[hover])} cy={y(values[hover])} r={5} fill="var(--color-best-line)" stroke="#111315" strokeWidth={2} />
+              <line x1={x(times[hover])} x2={x(times[hover])} y1={pad.t} y2={H - pad.b} stroke="#61656c" strokeWidth={1} />
+              <circle cx={x(times[hover])} cy={y(values[hover])} r={5} fill="var(--color-best-line)" stroke="#ffffff" strokeWidth={2} />
             </g>
           )}
           {/* Zone de survol plus grande que la ligne */}

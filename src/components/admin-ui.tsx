@@ -38,7 +38,7 @@ export function Badge({ tone, children }: { tone: "ok" | "warn" | "bad" | "muted
 }
 
 export const btn = "rounded-lg border border-asphalt-600 px-2.5 py-1 text-xs font-semibold hover:border-asphalt-100";
-export const btnPrimary = "rounded-lg bg-asphalt-100 px-2.5 py-1 text-xs font-semibold text-asphalt-950 hover:bg-white";
+export const btnPrimary = "rounded-lg bg-asphalt-100 px-2.5 py-1 text-xs font-semibold text-asphalt-950 hover:bg-asphalt-300";
 
 export function fmtDate(d: string | Date | null) {
   if (!d) return "—";

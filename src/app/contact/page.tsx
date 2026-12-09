@@ -22,7 +22,7 @@ export default function ContactPage() {
           <li key={t.title} className="flex flex-col gap-3 rounded-2xl border border-asphalt-800 bg-asphalt-900 p-5">
             <h2 className="font-display text-xl font-bold uppercase text-asphalt-100">{t.title}</h2>
             <p className="flex-1 text-sm leading-relaxed text-asphalt-300">{t.text}</p>
-            <ContactEmail subject={t.subject} className="break-all text-sm font-semibold text-best underline underline-offset-4" />
+            <ContactEmail subject={t.subject} className="break-all text-sm font-semibold text-best-text underline underline-offset-4" />
           </li>
         ))}
       </ul>

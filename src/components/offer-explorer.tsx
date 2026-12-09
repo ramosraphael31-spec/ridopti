@@ -56,10 +56,10 @@ export function OfferExplorer({ offers, sizes, generatedAt, staleHours, productN
       {/* Meilleur prix */}
       {best ? (
         <div className="rounded-2xl border-2 border-best bg-asphalt-900 p-4">
-          <p className="font-display text-sm font-bold uppercase tracking-wider text-best">Meilleur prix{size ? ` en ${size}` : best.offer.size ? ` (taille ${best.offer.size})` : ""}</p>
+          <p className="font-display text-sm font-bold uppercase tracking-wider text-best-text">Meilleur prix{size ? ` en ${size}` : best.offer.size ? ` (taille ${best.offer.size})` : ""}</p>
           <div className="mt-1 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="font-display text-5xl font-extrabold leading-none text-best tabular">{formatPrice(best.totalCents)}</p>
+              <p className="font-display text-5xl font-extrabold leading-none text-best-text tabular">{formatPrice(best.totalCents)}</p>
               <p className="mt-1 text-sm text-asphalt-300">
                 livré chez <strong className="text-asphalt-100">{best.offer.merchantName}</strong> {FLAGS[best.offer.merchantCountry] ?? ""} ·{" "}
                 {best.offer.shippingCents === 0 ? "port offert" : `dont ${formatPrice(best.offer.shippingCents)} de port`}
@@ -129,7 +129,7 @@ function SizeChip({ active, onClick, label, price, cheapest }: { active: boolean
     >
       <span className="font-semibold">{label}</span>
       {price !== undefined && (
-        <span className={`tabular text-xs ${cheapest && !active ? "font-bold text-best" : active ? "text-asphalt-800" : "text-asphalt-400"}`}>
+        <span className={`tabular text-xs ${cheapest && !active ? "font-bold text-best-text" : active ? "text-asphalt-800" : "text-asphalt-400"}`}>
           {formatPrice(price)}
         </span>
       )}

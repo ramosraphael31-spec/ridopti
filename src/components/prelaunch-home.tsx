@@ -36,7 +36,7 @@ function Hero() {
           <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.92] tracking-tight text-asphalt-100 sm:text-7xl">
             Ton équipement moto,
             <br />
-            <span className="text-best">au vrai meilleur prix.</span>
+            <span className="text-best-display">au vrai meilleur prix.</span>
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-asphalt-300">
             Ridopti va comparer les prix des marchands moto spécialisés, <strong className="text-asphalt-100">taille par taille</strong>{" "}
@@ -66,7 +66,7 @@ const PREVIEW = [
 function PreviewCard() {
   return (
     <figure className="relative mx-auto w-full max-w-md">
-      <div className="rounded-3xl border border-asphalt-700 bg-asphalt-900 p-5 shadow-2xl shadow-black/40">
+      <div className="rounded-3xl border border-asphalt-700 bg-asphalt-900 p-5 shadow-xl shadow-black/5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-asphalt-400">Casque intégral</p>
@@ -78,7 +78,7 @@ function PreviewCard() {
           {["S", "M", "L", "XL"].map((s) => (
             <span
               key={s}
-              className={`rounded-lg border px-3 py-1 text-sm font-semibold ${s === "M" ? "border-best bg-best/10 text-best" : "border-asphalt-700 text-asphalt-300"}`}
+              className={`rounded-lg border px-3 py-1 text-sm font-semibold ${s === "M" ? "border-best bg-best/10 text-best-text" : "border-asphalt-700 text-asphalt-300"}`}
             >
               {s}
             </span>
@@ -135,7 +135,7 @@ function HowItWorks() {
       <ol className="grid gap-4 md:grid-cols-3">
         {STEPS.map((s, i) => (
           <li key={s.title} className="rounded-2xl border border-asphalt-800 bg-asphalt-900 p-6">
-            <p className="font-display text-5xl font-extrabold leading-none text-best">{i + 1}</p>
+            <p className="font-display text-5xl font-extrabold leading-none text-best-text">{i + 1}</p>
             <h3 className="mt-4 font-display text-2xl font-bold uppercase text-asphalt-100">{s.title}</h3>
             <p className="mt-2 leading-relaxed text-asphalt-300">{s.text}</p>
           </li>
@@ -165,7 +165,7 @@ function Commitments() {
       <ul className="space-y-3">
         {PROMISES.map((p) => (
           <li key={p} className="flex gap-3 rounded-2xl border border-asphalt-800 bg-asphalt-900 p-4">
-            <svg viewBox="0 0 20 20" aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-best">
+            <svg viewBox="0 0 20 20" aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-best-text">
               <path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <span className="text-asphalt-100">{p}</span>
@@ -217,7 +217,7 @@ function Guides() {
 function SectionTitle({ id, eyebrow, title, intro }: { id: string; eyebrow: string; title: string; intro?: string }) {
   return (
     <div className="space-y-3">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-best">{eyebrow}</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-best-text">{eyebrow}</p>
       <h2 id={id} className="font-display text-4xl font-extrabold uppercase leading-[0.95] text-asphalt-100 sm:text-5xl">
         {title}
       </h2>

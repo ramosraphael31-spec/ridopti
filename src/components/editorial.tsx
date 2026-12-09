@@ -6,7 +6,7 @@ import { Todo } from "./legal-page";
 export function PageHeader({ eyebrow, title, intro }: { eyebrow?: string; title: ReactNode; intro?: ReactNode }) {
   return (
     <header className="space-y-4">
-      {eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.18em] text-best">{eyebrow}</p>}
+      {eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.18em] text-best-text">{eyebrow}</p>}
       <h1 className="font-display text-4xl font-extrabold uppercase leading-[0.95] text-asphalt-100 sm:text-5xl">{title}</h1>
       {intro && <p className="max-w-2xl text-lg leading-relaxed text-asphalt-300">{intro}</p>}
     </header>
@@ -15,7 +15,7 @@ export function PageHeader({ eyebrow, title, intro }: { eyebrow?: string; title:
 
 /** Typographie des contenus longs (guides, pages institutionnelles). */
 export const proseCls =
-  "space-y-4 leading-relaxed text-asphalt-300 [&_a]:text-asphalt-100 [&_a]:underline [&_a]:decoration-best/60 [&_a]:underline-offset-4 hover:[&_a]:decoration-best [&_h2]:pt-6 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:uppercase [&_h2]:tracking-wide [&_h2]:text-asphalt-100 [&_li]:pl-1 [&_strong]:font-semibold [&_strong]:text-asphalt-100 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_li::marker]:text-best";
+  "space-y-4 leading-relaxed text-asphalt-300 [&_a]:text-asphalt-100 [&_a]:underline [&_a]:decoration-best/60 [&_a]:underline-offset-4 hover:[&_a]:decoration-best [&_h2]:pt-6 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:uppercase [&_h2]:tracking-wide [&_h2]:text-asphalt-100 [&_li]:pl-1 [&_strong]:font-semibold [&_strong]:text-asphalt-100 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_li::marker]:text-best-text";
 
 export function Prose({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`${proseCls} ${className}`}>{children}</div>;
@@ -51,7 +51,7 @@ export function MerchantBand() {
       <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-best/15 blur-3xl" />
       <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-best">Marchands & plateformes</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-best-text">Marchands & plateformes</p>
           <h2 className="font-display text-3xl font-extrabold uppercase leading-none text-asphalt-100">Référencez votre catalogue</h2>
           <p className="max-w-xl text-asphalt-300">
             Ridopti travaille uniquement avec les flux officiels des programmes d&apos;affiliation, dans le respect des conditions de

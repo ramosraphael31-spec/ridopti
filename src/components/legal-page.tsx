@@ -5,7 +5,7 @@ export function LegalPage({ title, updated, children }: { title: string; updated
   return (
     <article className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
       <header className="mb-8 space-y-3 border-b border-asphalt-800 pb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-best">Informations</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-best-text">Informations</p>
         <h1 className="font-display text-4xl font-extrabold uppercase leading-[0.95] text-asphalt-100 sm:text-5xl">{title}</h1>
         <p className="text-sm text-asphalt-400">Dernière mise à jour : {updated}</p>
       </header>

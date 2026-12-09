@@ -15,7 +15,7 @@ export async function LiveHome() {
         <h1 className="font-display text-4xl font-extrabold uppercase leading-[0.95] sm:text-6xl">
           Ton équipement moto,
           <br />
-          <span className="text-best">au vrai meilleur prix.</span>
+          <span className="text-best-text">au vrai meilleur prix.</span>
         </h1>
         <p className="max-w-xl text-asphalt-300">
           On compare les marchands moto taille par taille, <strong className="text-asphalt-100">frais de port compris</strong>. Pas
@@ -30,7 +30,7 @@ export async function LiveHome() {
             placeholder="Shark Spartan, Alpinestars SMX-6…"
             className="min-w-0 flex-1 rounded-xl border border-asphalt-700 bg-asphalt-850 px-4 py-3 placeholder:text-asphalt-400"
           />
-          <button className="rounded-xl bg-asphalt-100 px-5 font-semibold text-asphalt-950 hover:bg-white">Go</button>
+          <button className="rounded-xl bg-asphalt-100 px-5 font-semibold text-asphalt-950 hover:bg-asphalt-300">Go</button>
         </form>
         {stats && (
           <p className="text-sm text-asphalt-400 tabular">

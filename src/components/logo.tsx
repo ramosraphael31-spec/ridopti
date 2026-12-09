@@ -20,7 +20,7 @@ export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
 export function Wordmark({ className = "text-2xl" }: { className?: string }) {
   return (
     <span className={`font-display font-extrabold uppercase italic leading-none tracking-tight text-asphalt-100 ${className}`}>
-      Rid<span className="text-best">opti</span>
+      Rid<span className="text-best-display">opti</span>
     </span>
   );
 }

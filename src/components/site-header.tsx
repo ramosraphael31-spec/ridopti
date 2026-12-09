@@ -22,7 +22,7 @@ function PrelaunchHeader() {
             </Link>
           ))}
         </nav>
-        <span className="ml-auto rounded-full border border-best/40 bg-best/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-best md:ml-0">
+        <span className="ml-auto rounded-full border border-best/40 bg-best/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-best-text md:ml-0">
           Bientôt disponible
         </span>
       </div>

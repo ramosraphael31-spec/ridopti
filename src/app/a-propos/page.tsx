@@ -41,7 +41,7 @@ export default function AboutPage() {
         <ul className="space-y-4">
           {VALUES.map(([t, d]) => (
             <li key={t} className="rounded-2xl border border-asphalt-800 bg-asphalt-900 p-5">
-              <p className="font-display text-xl font-bold uppercase text-best">{t}</p>
+              <p className="font-display text-xl font-bold uppercase text-best-text">{t}</p>
               <p className="mt-1 text-sm leading-relaxed text-asphalt-300">{d}</p>
             </li>
           ))}

@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <div className="mx-auto flex max-w-xl flex-col items-center gap-6 px-4 py-24 text-center">
       <LogoMark className="h-16 w-16" />
-      <p className="font-display text-7xl font-extrabold leading-none text-best">404</p>
+      <p className="font-display text-7xl font-extrabold leading-none text-best-display">404</p>
       <h1 className="font-display text-3xl font-extrabold uppercase text-asphalt-100">Sortie de route</h1>
       <p className="text-asphalt-300">Cette page n&apos;existe pas, ou plus. On te remet sur la bonne trajectoire.</p>
       <div className="flex flex-wrap justify-center gap-3">

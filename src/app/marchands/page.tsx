@@ -56,7 +56,7 @@ export default function MerchantsPage() {
         title={
           <>
             Un comparateur pensé pour
-            <br className="hidden sm:block" /> <span className="text-best">l&apos;équipement moto</span>
+            <br className="hidden sm:block" /> <span className="text-best-display">l&apos;équipement moto</span>
           </>
         }
         intro="Ridopti aide les motards à trouver le bon équipement, dans la bonne taille, au meilleur prix livré. Le visiteur qui clique vers votre boutique a déjà choisi son modèle et sa taille."
@@ -73,7 +73,7 @@ export default function MerchantsPage() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {COMMITMENTS.map((c, i) => (
             <li key={c.title} className="rounded-2xl border border-asphalt-800 bg-asphalt-900 p-5">
-              <p className="font-display text-sm font-bold text-best">0{i + 1}</p>
+              <p className="font-display text-sm font-bold text-best-text">0{i + 1}</p>
               <h3 className="mt-1 font-display text-xl font-bold uppercase text-asphalt-100">{c.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-asphalt-300">{c.text}</p>
             </li>
@@ -122,7 +122,7 @@ export default function MerchantsPage() {
         </p>
         <p className="text-asphalt-300">
           Responsables affiliation, chargés de compte, partenariats :{" "}
-          <ContactEmail subject="Partenariat Ridopti" className="font-semibold text-best underline underline-offset-4" />
+          <ContactEmail subject="Partenariat Ridopti" className="font-semibold text-best-text underline underline-offset-4" />
         </p>
       </section>
     </div>

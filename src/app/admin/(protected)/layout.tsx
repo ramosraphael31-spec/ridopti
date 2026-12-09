@@ -21,7 +21,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-4">
       <nav className="no-scrollbar mb-5 flex items-center gap-2 overflow-x-auto border-b border-asphalt-800 pb-3 text-sm">
-        <span className="mr-2 font-display font-bold uppercase text-best">Admin</span>
+        <span className="mr-2 font-display font-bold uppercase text-best-text">Admin</span>
         {NAV.map(([href, label]) => (
           <Link key={href} href={href} className="shrink-0 rounded-full bg-asphalt-850 px-3 py-1 hover:bg-asphalt-800">
             {label}

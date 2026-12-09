@@ -22,7 +22,7 @@ export function ProductCard({ p, badge }: { p: ProductSummary; badge?: React.Rea
         {p.minTotalCents !== null ? (
           <>
             <p className="text-xs text-asphalt-400">dès, livré</p>
-            <Price cents={p.minTotalCents} className="font-display text-2xl font-bold text-best" />
+            <Price cents={p.minTotalCents} className="font-display text-2xl font-bold text-best-text" />
             <p className="text-xs text-asphalt-400">
               {p.merchantCount} marchand{p.merchantCount > 1 ? "s" : ""}
             </p>

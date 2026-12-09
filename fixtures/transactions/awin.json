@@ -1,0 +1,131 @@
+[
+ {
+  "id": "AW-TX-1001",
+  "advertiserId": "90001",
+  "clickRef": "demo0001",
+  "saleAmount": "173.90",
+  "commission": "12.11",
+  "currency": "EUR",
+  "status": "approved",
+  "daysAgo": 1
+ },
+ {
+  "id": "AW-TX-1002",
+  "advertiserId": "90002",
+  "clickRef": "demo0002",
+  "saleAmount": "196.90",
+  "commission": "13.72",
+  "currency": "EUR",
+  "status": "declined",
+  "daysAgo": 2
+ },
+ {
+  "id": "AW-TX-1003",
+  "advertiserId": "90001",
+  "clickRef": "demo0003",
+  "saleAmount": "219.90",
+  "commission": "15.33",
+  "currency": "EUR",
+  "status": "approved",
+  "daysAgo": 3
+ },
+ {
+  "id": "AW-TX-1004",
+  "advertiserId": "90002",
+  "clickRef": "demo0004",
+  "saleAmount": "242.90",
+  "commission": "16.94",
+  "currency": "EUR",
+  "status": "pending",
+  "daysAgo": 4
+ },
+ {
+  "id": "AW-TX-1005",
+  "advertiserId": "90001",
+  "clickRef": "demo0005",
+  "saleAmount": "265.90",
+  "commission": "18.55",
+  "currency": "EUR",
+  "status": "pending",
+  "daysAgo": 5
+ },
+ {
+  "id": "AW-TX-1006",
+  "advertiserId": "90002",
+  "clickRef": "demo0006",
+  "saleAmount": "288.90",
+  "commission": "20.16",
+  "currency": "EUR",
+  "status": "approved",
+  "daysAgo": 6
+ },
+ {
+  "id": "AW-TX-1007",
+  "advertiserId": "90001",
+  "clickRef": "demo0007",
+  "saleAmount": "311.90",
+  "commission": "21.77",
+  "currency": "EUR",
+  "status": "declined",
+  "daysAgo": 7
+ },
+ {
+  "id": "AW-TX-1008",
+  "advertiserId": "90002",
+  "clickRef": "demo0008",
+  "saleAmount": "334.90",
+  "commission": "23.38",
+  "currency": "EUR",
+  "status": "approved",
+  "daysAgo": 8
+ },
+ {
+  "id": "AW-TX-1009",
+  "advertiserId": "90001",
+  "clickRef": "demo0009",
+  "saleAmount": "357.90",
+  "commission": "24.99",
+  "currency": "EUR",
+  "status": "pending",
+  "daysAgo": 9
+ },
+ {
+  "id": "AW-TX-1010",
+  "advertiserId": "90002",
+  "clickRef": "demo0010",
+  "saleAmount": "380.90",
+  "commission": "26.60",
+  "currency": "EUR",
+  "status": "pending",
+  "daysAgo": 10
+ },
+ {
+  "id": "AW-TX-1011",
+  "advertiserId": "90001",
+  "clickRef": "demo0011",
+  "saleAmount": "403.90",
+  "commission": "28.21",
+  "currency": "EUR",
+  "status": "approved",
+  "daysAgo": 11
+ },
+ {
+  "id": "AW-TX-1012",
+  "advertiserId": "90002",
+  "clickRef": "demo0012",
+  "saleAmount": "426.90",
+  "commission": "29.82",
+  "currency": "EUR",
+  "status": "declined",
+  "daysAgo": 12
+ },
+ {
+  "id": "AW-TX-ORPHAN",
+  "advertiserId": "90001",
+  "clickRef": "inconnu123",
+  "saleAmount": "89.00",
+  "commission": "6.23",
+  "status": "pending",
+  "daysAgo": 2
+ }
+]

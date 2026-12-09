@@ -1,0 +1,82 @@
+[
+ {
+  "id": "KW-TX-2013",
+  "advertiserId": "K-5501",
+  "clickRef": "demo0013",
+  "saleAmount": "311.00",
+  "commission": "24.88",
+  "currency": "EUR",
+  "status": "validée",
+  "daysAgo": 13
+ },
+ {
+  "id": "KW-TX-2014",
+  "advertiserId": "K-5501",
+  "clickRef": "demo0014",
+  "saleAmount": "328.00",
+  "commission": "26.24",
+  "currency": "EUR",
+  "status": "annulée",
+  "daysAgo": 14
+ },
+ {
+  "id": "KW-TX-2015",
+  "advertiserId": "K-5501",
+  "clickRef": "demo0015",
+  "saleAmount": "345.00",
+  "commission": "27.60",
+  "currency": "EUR",
+  "status": "en attente",
+  "daysAgo": 15
+ },
+ {
+  "id": "KW-TX-2016",
+  "advertiserId": "K-5501",
+  "clickRef": "demo0016",
+  "saleAmount": "362.00",
+  "commission": "28.96",
+  "currency": "EUR",
+  "status": "validée",
+  "daysAgo": 16
+ },
+ {
+  "id": "KW-TX-2017",
+  "advertiserId": "K-5501",
+  "clickRef": "demo0017",
+  "saleAmount": "379.00",
+  "commission": "30.32",
+  "currency": "EUR",
+  "status": "annulée",
+  "daysAgo": 17
+ },
+ {
+  "id": "KW-TX-2018",
+  "advertiserId": "K-5501",
+  "clickRef": "demo0018",
+  "saleAmount": "396.00",
+  "commission": "31.68",
+  "currency": "EUR",
+  "status": "en attente",
+  "daysAgo": 18
+ },
+ {
+  "id": "KW-TX-2019",
+  "advertiserId": "K-5501",
+  "clickRef": "demo0019",
+  "saleAmount": "413.00",
+  "commission": "33.04",
+  "currency": "EUR",
+  "status": "validée",
+  "daysAgo": 19
+ },
+ {
+  "id": "KW-TX-2020",
+  "advertiserId": "K-5501",
+  "clickRef": "demo0020",
+  "saleAmount": "430.00",
+  "commission": "34.40",
+  "currency": "EUR",
+  "status": "annulée",
+  "daysAgo": 20
+ }
+]

@@ -20,8 +20,18 @@ describe("site mode", () => {
     process.env.LEGAL_SIRET = "  ";
     process.env.CONTACT_EMAIL = "contact@example.com";
     const l = legalInfo();
-    expect(l.siret).toBeNull();
+    expect(l.siret).toBe("880 899 646 00033");
     expect(l.contactEmail).toBe("contact@example.com");
     expect(l.vatNote).toMatch(/293 B/);
+  });
+
+  it("falls back to the publisher defaults when env is unset", () => {
+    delete process.env.LEGAL_SIRET;
+    delete process.env.LEGAL_PUBLISHER_NAME;
+    delete process.env.LEGAL_PHONE;
+    const l = legalInfo();
+    expect(l.siret).toBe("880 899 646 00033");
+    expect(l.publisher).toBe("Raphaël RAMOS");
+    expect(l.phone).toBeNull();
   });
 });

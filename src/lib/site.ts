@@ -26,18 +26,28 @@ const env = (k: string) => {
 };
 
 /**
+ * Identité de l'éditeur (même auto-entreprise que les mentions légales de Rekur).
+ * Les variables d'environnement Vercel, si elles sont renseignées, remplacent ces valeurs.
+ */
+const PUBLISHER_DEFAULTS = {
+  publisher: "Raphaël RAMOS",
+  siret: "880 899 646 00033",
+  address: "Toulouse, France",
+  contactEmail: "contact.rekur@gmail.com",
+} as const;
+
+/**
  * Informations légales (mentions légales, confidentialité, contact).
- * À renseigner dans les variables d'environnement Vercel. Une valeur manquante s'affiche
- * en jaune « [À COMPLÉTER] » : à ne jamais laisser sur le site en ligne.
+ * Une valeur manquante s'affiche en jaune « [À COMPLÉTER] » : à ne jamais laisser sur le site en ligne.
  */
 export function legalInfo() {
   return {
-    publisher: env("LEGAL_PUBLISHER_NAME"),
-    siret: env("LEGAL_SIRET"),
-    address: env("LEGAL_ADDRESS"),
+    publisher: env("LEGAL_PUBLISHER_NAME") ?? PUBLISHER_DEFAULTS.publisher,
+    siret: env("LEGAL_SIRET") ?? PUBLISHER_DEFAULTS.siret,
+    address: env("LEGAL_ADDRESS") ?? PUBLISHER_DEFAULTS.address,
     /** Exigé par la LCEN (art. 6-III) pour un éditeur professionnel personne physique. */
     phone: env("LEGAL_PHONE"),
-    contactEmail: env("CONTACT_EMAIL"),
+    contactEmail: env("CONTACT_EMAIL") ?? PUBLISHER_DEFAULTS.contactEmail,
     /** Ex. « TVA non applicable, art. 293 B du CGI » (franchise en base des micro-entrepreneurs). */
     vatNote: env("LEGAL_VAT_NOTE") ?? "TVA non applicable, art. 293 B du CGI",
     dbRegion: env("LEGAL_DB_REGION"),

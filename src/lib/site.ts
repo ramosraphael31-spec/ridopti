@@ -61,5 +61,5 @@ export const SITE = {
   tagline: "L'équipement moto au vrai meilleur prix",
   description:
     "Ridopti compare les prix des casques, blousons, gants et bottes moto chez les marchands spécialisés, frais de port compris, taille par taille.",
-  countries: ["France", "Espagne", "Allemagne", "Italie"],
+  countries: ["France", "Belgique", "Suisse", "Espagne", "Allemagne", "Italie"],
 } as const;

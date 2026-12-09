@@ -112,7 +112,7 @@ function HeroMockups() {
 
 const STATS = [
   ["7", "catégories d'équipement"],
-  ["4", "pays : France, Espagne, Allemagne, Italie"],
+  ["6", "pays : France, Belgique, Suisse, Espagne, Allemagne, Italie"],
   ["24 h", "âge maximum d'un prix classé"],
   ["0", "place vendue dans le classement"],
 ];

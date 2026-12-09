@@ -41,7 +41,7 @@ Docs associées : [`docs/connecteurs.md`](docs/connecteurs.md) · [`docs/ajouter
 ## Architecture
 
 ```
-              Vercel Cron (*/15 min)                        Worker (Railway / Fly)
+              Vercel Cron (quotidien)                        Worker (Railway / Fly)
                     │                                              │
                     ▼                                              ▼
    /api/cron/schedule ── INSERT feed_runs (queued) ──►  claim (SKIP LOCKED) → runImport()
@@ -139,7 +139,7 @@ Les étapes 1 à 3 ci-dessous servent au passage en `live`.
 
 1. Importer le dépôt `ridopti` (le projet est à la racine).
 2. Variables d'environnement : `NEXT_PUBLIC_SITE_URL` (domaine final), `DATABASE_URL` (pooler 6543), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `ADMIN_EMAIL`, `CRON_SECRET`, `REVALIDATE_SECRET`, `OFFER_STALE_HOURS`, `CLICK_REFRESH_ENABLED`, ainsi que les clés des plateformes utilisées par la réconciliation des commissions.
-3. **Plan Pro obligatoire.** Le plan Hobby est réservé à un usage personnel non commercial, et un site rémunéré par l'affiliation est commercial. Le plan Pro rend aussi effectifs les crons de `vercel.json` (`*/15` pour la planification, quotidien pour les commissions). Le worker planifie de toute façon lui-même en secours (`WORKER_SELF_SCHEDULE=true`).
+3. **Plan Pro obligatoire.** Le plan Hobby est réservé à un usage personnel non commercial, et un site rémunéré par l'affiliation est commercial. Les crons de `vercel.json` sont quotidiens (compatibles Hobby) ; la planification toutes les 15 min est faite par le worker (`WORKER_SELF_SCHEDULE=true`, à garder activé).
 4. La base doit être joignable **au moment du build** : les pages catégorie et marque sont prérendues.
 
 ### 3. Worker (Railway recommandé)

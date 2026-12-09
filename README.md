@@ -29,7 +29,7 @@ Docs associées : [`docs/connecteurs.md`](docs/connecteurs.md) · [`docs/ajouter
 | Front + API | **Next.js 16 (App Router) + TypeScript**, Vercel | Cache Components : pages servies depuis le cache, revalidées par étiquette après chaque import. |
 | BDD | **PostgreSQL Supabase** | Imposé. RLS activé sur toutes les tables (rien n'est lisible via l'API publique Supabase). |
 | ORM | **Drizzle** (plutôt que Prisma) | Schéma en TypeScript, SQL lisible et contrôlable (agrégats, `FOR UPDATE SKIP LOCKED`, `ON CONFLICT`). Pas de moteur binaire, donc cold start rapide sur Vercel. Compatible pooler Supabase (`prepare: false`). Migrations en SQL simples, versionnées dans `drizzle/`. |
-| Imports lourds | **Worker Node séparé** (Railway ou Fly.io) | Un flux Awin/Kwanko peut faire 100k+ lignes et des centaines de Mo. Les fonctions Vercel sont limitées en durée et en mémoire. Les Supabase Edge Functions (Deno) ont un temps CPU très court. Le worker lit en **streaming** (mémoire constante) et écrit par lots de 500. |
+| Imports lourds | **Worker Node séparé** (Railway ; Fly.io possible) | Un flux Awin/Kwanko peut faire 100k+ lignes et des centaines de Mo. Les fonctions Vercel sont limitées en durée et en mémoire. Les Supabase Edge Functions (Deno) ont un temps CPU très court. Le worker lit en **streaming** (mémoire constante) et écrit par lots de 500. |
 | Déclenchement | **Vercel Cron** → `/api/cron/schedule` | Le cron **ajoute des jobs** dans `feed_runs` (une file Postgres), le worker les **consomme**. Le worker sait aussi planifier seul (`WORKER_SELF_SCHEDULE`), en secours. |
 | UI | Tailwind v4, mobile-first | Le trafic viendra surtout de TikTok/Instagram, donc sur téléphone. |
 | Tests | Vitest | Logique pure (matching, prix, anomalies, adaptateurs) + test d'intégration Postgres optionnel. |
@@ -126,10 +126,10 @@ docker run -d --name ridopti-pg -e POSTGRES_USER=ridopti -e POSTGRES_PASSWORD=ri
 
 1. Importer le dépôt et définir **Root Directory = `ridopti`**.
 2. Variables d'environnement : `NEXT_PUBLIC_SITE_URL` (domaine final), `DATABASE_URL` (pooler 6543), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `ADMIN_EMAIL`, `CRON_SECRET`, `REVALIDATE_SECRET`, `OFFER_STALE_HOURS`, `CLICK_REFRESH_ENABLED`, ainsi que les clés des plateformes utilisées par la réconciliation des commissions.
-3. Les crons sont dans `vercel.json` (`*/15` pour la planification, quotidien pour les commissions). **Le plan Hobby n'autorise qu'un cron par jour** : en Hobby, la planification repose sur le worker (`WORKER_SELF_SCHEDULE=true`, déjà actif par défaut).
+3. **Plan Pro obligatoire.** Le plan Hobby est réservé à un usage personnel non commercial, et un site rémunéré par l'affiliation est commercial. Le plan Pro rend aussi effectifs les crons de `vercel.json` (`*/15` pour la planification, quotidien pour les commissions). Le worker planifie de toute façon lui-même en secours (`WORKER_SELF_SCHEDULE=true`).
 4. La base doit être joignable **au moment du build** : les pages catégorie et marque sont prérendues.
 
-### 3. Worker (Railway ou Fly.io)
+### 3. Worker (Railway recommandé)
 
 - **Railway** : New Service → ce dépôt, Root Directory `ridopti`, Start Command `npm run worker`.
 - **Fly.io / Docker** : `docker build -f Dockerfile.worker -t ridopti-worker .` puis déploiement.
@@ -138,6 +138,7 @@ docker run -d --name ridopti-pg -e POSTGRES_USER=ridopti -e POSTGRES_PASSWORD=ri
 
 ## Checklist de mise en production
 
+- [ ] Projet Vercel en plan **Pro** (usage commercial)
 - [ ] Mentions légales, CGU et confidentialité complétées (champs `[À COMPLÉTER]` en jaune)
 - [ ] `CRON_SECRET` et `REVALIDATE_SECRET` générés (`openssl rand -hex 32`), identiques côté Vercel et worker pour le second
 - [ ] `ADMIN_DEV_BYPASS` absent ou `false` (l'app refuse de démarrer en production sinon)

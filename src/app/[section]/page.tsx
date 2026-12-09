@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { RankingDisclosure } from "@/components/disclosure";
 import { ListingExplorer } from "@/components/listing-explorer";
 import { findListing, LISTING_PAGES } from "@/lib/categories";
@@ -25,15 +24,8 @@ export async function generateMetadata({ params }: PageProps<"/[section]">): Pro
   };
 }
 
-export default function ListingPage(props: PageProps<"/[section]">) {
-  return (
-    <Suspense fallback={<div className="mx-auto max-w-6xl px-4 py-8 text-asphalt-400">Chargement…</div>}>
-      <Listing {...props} />
-    </Suspense>
-  );
-}
-
-async function Listing({ params }: PageProps<"/[section]">) {
+/** Vérification hors Suspense : une catégorie inconnue renvoie un vrai 404. */
+export default async function ListingPage({ params }: PageProps<"/[section]">) {
   const { section } = await params;
   const listing = findListing(section);
   if (!listing) notFound();

@@ -6,9 +6,11 @@ Tout ce qui bloquait a été **mocké** pour que le MVP tourne de bout en bout. 
 
 - [ ] **Mentions légales** : nom, statut auto-entrepreneur, SIRET, adresse, email de contact, directeur de publication. Remplacer les `[À COMPLÉTER]` dans `src/app/mentions-legales`, `cgu`, `confidentialite`.
 - [ ] **Médiateur de la consommation** : utile seulement si tu vends des services aux consommateurs. Pour un comparateur gratuit, a priori non requis. À confirmer, puis retirer ou compléter la mention.
-- [ ] **Hébergeurs** à citer : Vercel (OK), Supabase (région à préciser), hôte du worker (Railway ou Fly.io : à choisir).
+- [ ] **Adresse** : en auto-entrepreneur, elle doit apparaître dans les mentions légales. Pour ne pas afficher ton domicile, prends une adresse de domiciliation.
+- [ ] **Hébergeurs** à citer : Vercel (OK), Supabase (région à préciser), Railway pour le worker (recommandé, plus simple que Fly.io pour un seul process Node).
 - [ ] **Compte admin Supabase** : créer l'utilisateur et définir `ADMIN_EMAIL`.
-- [ ] **Plan Vercel** : en Hobby, un seul cron par jour. Le worker planifie lui-même (`WORKER_SELF_SCHEDULE=true`), donc ça marche quand même. Le plan Pro rend la planification `*/15` de `vercel.json` effective.
+- [ ] **Plan Vercel Pro** (≈ 20 $/mois) : le plan Hobby est réservé à un usage personnel non commercial, et un site affilié est commercial. Le Pro lève aussi la limite d'un cron par jour.
+- [ ] **Pas de mise en ligne publique avec les marchands de démo** : les programmes regardent le site avant de valider, et un site vide ou fictif est refusé. Piste : une version publique avec 5 à 10 guides d'achat et la mention « comparateur bientôt disponible », puis candidatures Awin et Kwanko (Motoblouz, Le Motard Bleu) une fois en ligne.
 
 ## Plateformes d'affiliation (clés API)
 
@@ -25,8 +27,7 @@ Tout ce qui bloquait a été **mocké** pour que le MVP tourne de bout en bout. 
 
 ## Produit / technique
 
-- [ ] **Outil d'analytics** : Plausible, Umami ou Matomo ? Le bandeau CNIL charge le script seulement après « Accepter ». Avec un outil exempté de consentement (Matomo configuré selon la CNIL), le bandeau pourrait devenir facultatif.
-- [ ] **Soft 404** : une URL produit inconnue renvoie un statut 200 avec `noindex` (comportement de Next avec `notFound()` dans un `<Suspense>` en Cache Components). Google gère ce cas correctement. Un vrai 404 demanderait de sortir la lecture des paramètres du Suspense.
+- [ ] **Outil d'analytics** : Plausible ou Umami (sans cookie) recommandés. Aujourd'hui le script n'est chargé qu'après « Accepter ». L'exemption de consentement n'est pas automatique pour un outil sans cookie : elle dépend des critères CNIL (finalité strictement limitée à la mesure d'audience, données anonymes, pas de recoupement ni de transfert). Si l'outil choisi les remplit, on pourra le charger sans attendre le consentement.
 - [ ] **Vérification au clic** (`CLICK_REFRESH_ENABLED`) : désactivée par défaut. Elle ne sert que si une plateforme offre une API produit unitaire. Sinon elle remet le marchand en file prioritaire.
 - [ ] **Espagne / Allemagne** : les pages sont en français. Il faudra des routes localisées (`/es`, `/de`), des catégories traduites et un filtrage des offres par pays de livraison.
 - [ ] **Taux de change** : seules les offres en EUR sont acceptées. Les autres devises sont rejetées.

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { RankingDisclosure } from "@/components/disclosure";
 import { OfferExplorer } from "@/components/offer-explorer";
 import { PriceChart } from "@/components/price-chart";
@@ -12,7 +11,7 @@ import { categoryInfo, CATEGORY_IDS, LISTING_PAGES } from "@/lib/categories";
 import { getConfig } from "@/lib/config";
 import { formatPrice } from "@/lib/money";
 import { rankOffers } from "@/lib/pricing/engine";
-import { getProductPage, type ProductPage } from "@/lib/queries/catalog";
+import { getAllProductPaths, getProductPage, type ProductPage } from "@/lib/queries/catalog";
 import { brandPath, productPath, siteUrl } from "@/lib/urls";
 
 async function load(params: PageProps<"/[section]/[slug]">["params"]) {
@@ -37,17 +36,26 @@ export async function generateMetadata({ params }: PageProps<"/[section]/[slug]"
   };
 }
 
-export default function ProductRoute(props: PageProps<"/[section]/[slug]">) {
-  return (
-    <Suspense fallback={<ProductSkeleton />}>
-      <ProductContent {...props} />
-    </Suspense>
-  );
+/**
+ * Fiches connues au build : prérendues. Les autres sont rendues à la première visite puis mises en cache.
+ * generateStaticParams ne peut pas être vide avec Cache Components : fiche de repli si base vide.
+ */
+export async function generateStaticParams() {
+  const paths = await getAllProductPaths();
+  return paths.length ? paths.map((r) => ({ section: r.category, slug: r.slug })) : [{ section: "casque", slug: "__aucun-produit__" }];
 }
 
-async function ProductContent({ params }: PageProps<"/[section]/[slug]">) {
+/**
+ * Lecture de la fiche HORS Suspense : une URL inconnue appelle notFound() avant le début du
+ * streaming et renvoie un vrai 404 (pas une « soft 404 » 200 + noindex). La lecture est en cache.
+ */
+export default async function ProductRoute({ params }: PageProps<"/[section]/[slug]">) {
   const data = await load(params);
   if (!data) notFound();
+  return <ProductContent data={data} />;
+}
+
+function ProductContent({ data }: { data: ProductPage }) {
   const { product: p, offers, history, related, generatedAt } = data;
   const staleHours = getConfig().OFFER_STALE_HOURS;
   const name = `${p.brand} ${p.model}`;
@@ -152,14 +160,4 @@ function JsonLd({ data }: { data: ProductPage }) {
   };
   // JSON.stringify n'échappe pas "<" : on le fait pour éviter toute injection de balise.
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(json).replace(/</g, "\\u003c") }} />;
-}
-
-function ProductSkeleton() {
-  return (
-    <div className="mx-auto max-w-6xl animate-pulse space-y-4 px-4 py-6">
-      <div className="h-8 w-2/3 rounded bg-asphalt-850" />
-      <div className="h-40 rounded-2xl bg-asphalt-900" />
-      <div className="h-24 rounded-2xl bg-asphalt-900" />
-    </div>
-  );
 }

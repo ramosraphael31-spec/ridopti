@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { RankingDisclosure } from "@/components/disclosure";
 import { ListingExplorer } from "@/components/listing-explorer";
 import { getBrandProducts, getBrands } from "@/lib/queries/catalog";
@@ -23,15 +22,8 @@ export async function generateMetadata({ params }: PageProps<"/marque/[brand]">)
   };
 }
 
-export default function BrandPage(props: PageProps<"/marque/[brand]">) {
-  return (
-    <Suspense fallback={<div className="mx-auto max-w-6xl px-4 py-8 text-asphalt-400">Chargement…</div>}>
-      <Brand {...props} />
-    </Suspense>
-  );
-}
-
-async function Brand({ params }: PageProps<"/marque/[brand]">) {
+/** Vérification hors Suspense : une marque inconnue renvoie un vrai 404. */
+export default async function BrandPage({ params }: PageProps<"/marque/[brand]">) {
   const { brand } = await params;
   const products = await getBrandProducts(brand);
   if (!products.length) notFound();

@@ -118,7 +118,7 @@ docker run -d --name ridopti-pg -e POSTGRES_USER=ridopti -e POSTGRES_PASSWORD=ri
 
 ### 0. Mise en ligne de la vitrine (mode `prelaunch`, Vercel seul)
 
-1. Vercel → **Add New Project** → importer le dépôt, **Root Directory = `ridopti`**, plan **Pro**.
+1. Vercel → **Add New Project** → importer le dépôt `ridopti` (rien à changer dans Root Directory), plan **Pro**.
 2. Variables d'environnement : `SITE_MODE=prelaunch`, `NEXT_PUBLIC_SITE_URL` (ton domaine), `LEGAL_PUBLISHER_NAME`, `LEGAL_SIRET`, `LEGAL_ADDRESS`, `LEGAL_PHONE`, `CONTACT_EMAIL`.
 3. Deploy, puis brancher le domaine (Settings → Domains) et vérifier qu'aucun repère jaune « À COMPLÉTER » ne reste sur `/mentions-legales` et `/confidentialite`.
 4. Soumettre `/sitemap.xml` dans Google Search Console, puis candidater sur Awin et Kwanko.
@@ -137,14 +137,14 @@ Les étapes 1 à 3 ci-dessous servent au passage en `live`.
 
 ### 2. Vercel (site)
 
-1. Importer le dépôt et définir **Root Directory = `ridopti`**.
+1. Importer le dépôt `ridopti` (le projet est à la racine).
 2. Variables d'environnement : `NEXT_PUBLIC_SITE_URL` (domaine final), `DATABASE_URL` (pooler 6543), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `ADMIN_EMAIL`, `CRON_SECRET`, `REVALIDATE_SECRET`, `OFFER_STALE_HOURS`, `CLICK_REFRESH_ENABLED`, ainsi que les clés des plateformes utilisées par la réconciliation des commissions.
 3. **Plan Pro obligatoire.** Le plan Hobby est réservé à un usage personnel non commercial, et un site rémunéré par l'affiliation est commercial. Le plan Pro rend aussi effectifs les crons de `vercel.json` (`*/15` pour la planification, quotidien pour les commissions). Le worker planifie de toute façon lui-même en secours (`WORKER_SELF_SCHEDULE=true`).
 4. La base doit être joignable **au moment du build** : les pages catégorie et marque sont prérendues.
 
 ### 3. Worker (Railway recommandé)
 
-- **Railway** : New Service → ce dépôt, Root Directory `ridopti`, Start Command `npm run worker`.
+- **Railway** : New Service → ce dépôt, Start Command `npm run worker`.
 - **Fly.io / Docker** : `docker build -f Dockerfile.worker -t ridopti-worker .` puis déploiement.
 - Variables : `DATABASE_URL` (connexion **directe/session**, pas le pooler transaction), `NEXT_PUBLIC_SITE_URL`, `REVALIDATE_SECRET`, `FEEDS_USE_FIXTURES=false`, et les clés des plateformes.
 - Une seule instance suffit. Plusieurs instances sont sans danger grâce à `SKIP LOCKED`.

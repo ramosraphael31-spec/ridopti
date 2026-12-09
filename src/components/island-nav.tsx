@@ -95,7 +95,7 @@ export function IslandNav({ links }: { links: NavLink[] }) {
             style={{ transitionDelay: open ? "450ms" : "0ms" }}
             className={`pt-8 text-sm text-asphalt-400 transition-all duration-700 ease-spring ${open ? "opacity-100" : "opacity-0"}`}
           >
-            Comparateur bientôt disponible · France, Espagne, Allemagne
+            Comparateur bientôt disponible · France, Espagne, Allemagne, Italie
           </li>
         </ul>
       </div>

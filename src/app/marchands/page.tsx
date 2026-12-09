@@ -76,7 +76,7 @@ export default function MerchantsPage() {
 
       <section className="grid gap-6 lg:grid-cols-3">
         <Fact label="Spécialisation" value="100 % moto" text={CATEGORIES.map((c) => c.plural.toLowerCase()).join(", ") + "."} />
-        <Fact label="Marchés" value="FR → ES, DE" text="La France d'abord, puis l'Espagne et l'Allemagne." />
+        <Fact label="Marchés" value="FR → ES, DE, IT" text="La France d'abord, puis l'Espagne, l'Allemagne et l'Italie." />
         <Fact label="Classement" value="Prix total livré" text="Produit + frais de port, comparés taille par taille." />
       </section>
 

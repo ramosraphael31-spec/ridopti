@@ -118,7 +118,7 @@ const ITEMS: { key: GearItem; label: string }[] = [
   { key: "dorsale", label: "Dorsale" },
 ];
 
-const MARK: Record<Rule["status"], string> = { oui: "✔", partiel: "◐", projet: "…", non: "—" };
+const MARK: Record<Rule["status"], string> = { oui: "✔", partiel: "sur route", projet: "en projet", non: "—" };
 
 /** Vue d'ensemble : pays en lignes, équipements en colonnes. */
 export function LawOverview() {
@@ -142,7 +142,7 @@ export function LawOverview() {
               {ITEMS.map((i) => {
                 const r = LAW[i.key][c.code];
                 return (
-                  <td key={i.key} className={`px-2 py-3 ${r.status === "oui" ? "font-semibold text-best-text" : "text-asphalt-400"}`}>
+                  <td key={i.key} className={`px-2 py-3 ${r.status === "oui" ? "font-semibold text-best-text" : r.status === "partiel" ? "text-xs font-semibold text-warn" : r.status === "projet" ? "text-xs text-asphalt-300" : "text-asphalt-400"}`}>
                     <span title={r.text}>{MARK[r.status]}</span>
                   </td>
                 );
@@ -152,7 +152,7 @@ export function LawOverview() {
         </tbody>
       </table>
       <p className="border-t border-black/[0.05] bg-asphalt-950 px-4 py-2 text-xs text-asphalt-400">
-        ✔ obligatoire · ◐ selon la route · … réforme en projet · — non obligatoire. Vérifié le {LAW_CHECKED_ON}.
+        ✔ obligatoire · « sur route » : hors agglomération · « en projet » : réforme pas encore en vigueur · — non obligatoire. Vérifié le {LAW_CHECKED_ON}.
       </p>
     </div>
   );

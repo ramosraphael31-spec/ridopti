@@ -26,7 +26,7 @@ const env = (k: string) => {
 };
 
 /**
- * Identité de l'éditeur (même auto-entreprise que les mentions légales de Rekur).
+ * Identité de l'éditeur (auto-entreprise de Raphaël RAMOS).
  * Les variables d'environnement Vercel, si elles sont renseignées, remplacent ces valeurs.
  */
 const PUBLISHER_DEFAULTS = {
@@ -34,7 +34,7 @@ const PUBLISHER_DEFAULTS = {
   siret: "880 899 646 00033",
   address: "8 rue Berthy Albrecht, 31300 Toulouse, France",
   phone: "07 81 06 36 54",
-  contactEmail: "contact.rekur@gmail.com",
+  contactEmail: "contact@ridopti.fr",
 } as const;
 
 /**

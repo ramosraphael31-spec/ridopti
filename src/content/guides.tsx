@@ -1,10 +1,14 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
+import { CountryLaw, LawOverview } from "./law";
 
 /**
  * Guides d'achat (contenu éditorial, indépendant des flux marchands).
  * Règle : pas de prix ni de modèle précis tant que le comparateur n'est pas ouvert ;
  * uniquement des repères durables (normes, réglementation, usage, taille).
  * Toute affirmation réglementaire doit rester vérifiable (Code de la route, normes EN/ECE).
+ * Le site est lu en France, Belgique et Suisse (puis Espagne, Allemagne, Italie) : la loi se présente
+ * pays par pays via src/content/law.tsx, jamais « en France » seulement.
  */
 export type Guide = {
   slug: string;
@@ -20,6 +24,52 @@ export type Guide = {
 };
 
 export const GUIDES: Guide[] = [
+  {
+    slug: "equipement-moto-obligatoire-par-pays",
+    title: "Équipement moto obligatoire : la loi en France, Belgique, Suisse, Espagne, Allemagne et Italie",
+    short: "Équipement obligatoire, pays par pays",
+    description:
+      "Casque, gants, veste, pantalon, bottes, dorsale : ce que la loi impose à moto en France, en Belgique, en Suisse, en Espagne, en Allemagne et en Italie, et ce qui change quand tu passes la frontière.",
+    category: "Réglementation",
+    minutes: 5,
+    updated: "2026-12-09",
+    keyPoints: [
+      "Le casque homologué est obligatoire partout, conducteur et passager.",
+      "Les gants : obligatoires en France et en Belgique, sur route en Espagne, pas en Suisse ni en Allemagne.",
+      "La Belgique est la plus exigeante : gants, veste, pantalon long et bottes.",
+      "En voyage, c'est la loi du pays traversé qui s'applique, pas celle de ton pays.",
+    ],
+    body: () => (
+      <>
+        <p>
+          Les règles sur l&apos;équipement moto ne sont pas les mêmes d&apos;un pays à l&apos;autre, même entre voisins. Et quand tu
+          passes la frontière, c&apos;est la loi du pays où tu roules qui s&apos;applique. Voici l&apos;essentiel, pays par pays.
+        </p>
+        <LawOverview />
+        <h2>Le casque</h2>
+        <CountryLaw item="casque" />
+        <h2>Les gants</h2>
+        <CountryLaw item="gants" />
+        <h2>Veste et pantalon</h2>
+        <p>Seule la Belgique les impose : une veste à manches longues et un pantalon long, ou une combinaison.</p>
+        <CountryLaw item="veste" />
+        <h2>Les bottes</h2>
+        <CountryLaw item="bottes" />
+        <h2>La dorsale</h2>
+        <CountryLaw item="dorsale" />
+        <h2>Obligatoire ou pas, la protection compte</h2>
+        <p>
+          La loi fixe un minimum. En cas de chute, un blouson certifié EN 17092, des bottes EN 13634 et une dorsale EN 1621-2 font
+          la différence, et certains assureurs réduisent leurs indemnités quand l&apos;équipement manquait. Pour choisir chaque pièce,
+          lis nos guides <Link href="/guides/comment-choisir-son-casque-moto">casque</Link>,{" "}
+          <Link href="/guides/gants-moto-obligatoires-comment-choisir">gants</Link>,{" "}
+          <Link href="/guides/blouson-moto-norme-en-17092">blouson</Link>,{" "}
+          <Link href="/guides/bottes-moto-norme-en-13634">bottes</Link> et{" "}
+          <Link href="/guides/dorsale-moto-airbag-niveaux-de-protection">dorsale</Link>.
+        </p>
+      </>
+    ),
+  },
   {
     slug: "comment-choisir-son-casque-moto",
     title: "Comment choisir son casque moto : type, homologation, taille",
@@ -62,15 +112,19 @@ export const GUIDES: Guide[] = [
         </ul>
         <h2>2. L&apos;homologation : non négociable</h2>
         <p>
-          En France, le casque doit être homologué. Vérifie l&apos;étiquette cousue sur la jugulaire :{" "}
+          Le casque est obligatoire et doit être homologué dans tous les pays d&apos;Europe. Vérifie l&apos;étiquette cousue sur la
+          jugulaire :{" "}
           <strong>ECE 22.05</strong> ou <strong>ECE 22.06</strong>. La 22.06, plus récente, ajoute des tests d&apos;impact à
           plusieurs vitesses, des tests de chocs obliques (rotation) et des contrôles sur l&apos;écran et les accessoires. À budget
           équivalent, privilégie un casque 22.06.
         </p>
         <p>
-          Les <strong>autocollants rétroréfléchissants</strong> (avant, arrière et sur chaque côté) sont obligatoires en France.
-          Ils sont normalement fournis avec le casque : pense à les coller.
+          Les <strong>autocollants rétroréfléchissants</strong> (avant, arrière et sur chaque côté) sont une exigence{" "}
+          <strong>française</strong>. Elle s&apos;applique aussi aux motards belges, suisses ou espagnols qui roulent en France :
+          si tu passes la frontière, colle-les. Ailleurs, ils ne sont pas exigés.
         </p>
+        <h2>Ce que dit la loi selon le pays</h2>
+        <CountryLaw item="casque" />
         <h2>3. La taille : mesure, puis essaie</h2>
         <ul>
           <li>Mesure ton tour de tête au mètre ruban, juste au-dessus des sourcils et des oreilles.</li>
@@ -108,24 +162,26 @@ export const GUIDES: Guide[] = [
     title: "Gants moto : ce qu'impose la loi et comment bien les choisir",
     short: "Bien choisir ses gants moto",
     description:
-      "Les gants certifiés CE sont obligatoires en France depuis 2016. Norme EN 13594, niveaux 1 et 2, gants été ou hiver, bonne taille : le guide pour choisir tes gants moto.",
+      "Gants moto obligatoires en France, en Belgique et sur route en Espagne : la loi pays par pays, la norme EN 13594, les niveaux 1 et 2, gants été ou hiver et bonne taille.",
     category: "Gants",
     minutes: 5,
     updated: "2026-12-09",
     keyPoints: [
-      "Obligatoires depuis le 20 novembre 2016, pour le conducteur comme pour le passager.",
+      "Obligatoires en France et en Belgique, et sur route en Espagne depuis octobre 2026 : conducteur comme passager.",
       "Vérifie le marquage CE et la norme EN 13594, niveau 1 ou 2 (2 = plus protecteur).",
       "Un gant par saison : été aéré, hiver imperméable, mi-saison entre les deux.",
       "Les doigts ne touchent pas le bout du gant, et le gant ne peut pas s'arracher du poignet.",
     ],
     body: () => (
       <>
-        <h2>Ce que dit la loi</h2>
+        <h2>Ce que dit la loi selon le pays</h2>
         <p>
-          Depuis le <strong>20 novembre 2016</strong>, le port de gants certifiés CE est obligatoire pour le conducteur et le
-          passager d&apos;une moto, d&apos;un scooter, d&apos;un cyclomoteur et des tricycles ou quadricycles à moteur non carrossés.
-          Sans gants conformes, tu risques une amende de 68 € et, pour le conducteur, le retrait d&apos;un point.
+          En <strong>France</strong>, depuis le <strong>20 novembre 2016</strong>, les gants certifiés CE sont obligatoires pour le
+          conducteur et le passager d&apos;une moto, d&apos;un scooter, d&apos;un cyclomoteur et des tricycles ou quadricycles à moteur
+          non carrossés. Les règles changent d&apos;un pays à l&apos;autre, et elles s&apos;appliquent aussi aux motards étrangers :
+          en voyage, c&apos;est la loi du pays traversé qui compte.
         </p>
+        <CountryLaw item="gants" />
         <h2>La norme EN 13594</h2>
         <p>
           Un vrai gant moto porte le <strong>marquage CE</strong> et la référence à la norme <strong>EN 13594</strong>, avec un
@@ -173,7 +229,7 @@ export const GUIDES: Guide[] = [
     minutes: 6,
     updated: "2026-12-09",
     keyPoints: [
-      "Pas obligatoire en France, mais c'est lui qui encaisse la glissade.",
+      "Obligatoire en Belgique (veste à manches longues), facultatif ailleurs, mais c'est lui qui encaisse la glissade.",
       "La classe EN 17092 (AAA à C) indique le niveau de protection du vêtement.",
       "Coudières et épaulières EN 1621-1 : niveau 2 plus protecteur que niveau 1.",
       "Essaie-le en position de conduite, bras tendus.",
@@ -181,9 +237,11 @@ export const GUIDES: Guide[] = [
     body: () => (
       <>
         <p>
-          En France, seuls le casque et les gants sont obligatoires. Mais en cas de chute, c&apos;est le blouson qui frotte sur le
-          bitume. Un vrai blouson moto se reconnaît à son étiquette, pas à son look.
+          Seule la Belgique impose une veste à manches longues et un pantalon long, sans exiger de norme. Partout ailleurs, le
+          blouson est facultatif. Mais en cas de chute, c&apos;est lui qui frotte sur le bitume. Un vrai blouson moto se reconnaît à
+          son étiquette, pas à son look.
         </p>
+        <CountryLaw item="veste" />
         <h2>La norme EN 17092, classe par classe</h2>
         <ul>
           <li><strong>AAA</strong> : protection maximale (abrasion, coutures, déchirure, protections d&apos;impact). Sportif, piste, grande route.</li>
@@ -236,6 +294,7 @@ export const GUIDES: Guide[] = [
       "Le niveau 2 transmet deux fois moins de force que le niveau 1.",
       "La longueur se mesure assis en position de conduite.",
       "L'airbag complète les protections, il ne les remplace pas.",
+      "Facultative partout aujourd'hui. L'Italie prépare une obligation sur autoroute.",
     ],
     body: () => (
       <>
@@ -284,6 +343,8 @@ export const GUIDES: Guide[] = [
           Dans tous les cas, l&apos;airbag s&apos;ajoute aux protections : il ne remplace ni le blouson ni les coques. Vérifie
           qu&apos;il se porte bien avec ton blouson (dessus ou dessous, selon le modèle).
         </p>
+        <h2>Ce que dit la loi selon le pays</h2>
+        <CountryLaw item="dorsale" />
       </>
     ),
   },
@@ -297,6 +358,7 @@ export const GUIDES: Guide[] = [
     minutes: 4,
     updated: "2026-12-09",
     keyPoints: [
+      "Obligatoires en Belgique (cheville protégée) ; chaussures fermées exigées en Espagne.",
       "Pied et cheville font partie des zones les plus touchées en cas de chute.",
       "L'étiquette EN 13634 note la hauteur de tige, l'abrasion, la coupure et la rigidité transversale.",
       "Plus la tige est haute et rigide, mieux la cheville est tenue.",
@@ -305,9 +367,11 @@ export const GUIDES: Guide[] = [
     body: () => (
       <>
         <p>
-          Les chaussures ne sont pas obligatoires à moto, mais le pied et la cheville sont parmi les zones les plus souvent
-          blessées. Une basket de ville n&apos;offre ni tenue de cheville, ni résistance à l&apos;écrasement.
+          Le pied et la cheville sont parmi les zones les plus souvent blessées. Une basket de ville n&apos;offre ni tenue de
+          cheville, ni résistance à l&apos;écrasement. Côté loi, la Belgique impose des bottes ou bottines qui protègent les chevilles,
+          et l&apos;Espagne des chaussures fermées.
         </p>
+        <CountryLaw item="bottes" />
         <h2>Lire l&apos;étiquette EN 13634</h2>
         <p>Une chaussure moto certifiée affiche quatre niveaux, chacun noté 1 ou 2 (2 = meilleur) :</p>
         <ul>

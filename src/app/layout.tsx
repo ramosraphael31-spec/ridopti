@@ -4,13 +4,14 @@ import { ConsentBanner } from "@/components/consent";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SITE } from "@/lib/site";
+import { siteBaseUrl } from "@/lib/urls";
 import "./globals.css";
 
 const body = Geist({ variable: "--font-body", subsets: ["latin"] });
 const display = Barlow_Condensed({ variable: "--font-display-face", subsets: ["latin"], weight: ["600", "700", "800"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteBaseUrl()),
   title: { default: `Ridopti : ${SITE.tagline.toLowerCase()}`, template: "%s | Ridopti" },
   description: SITE.description,
   applicationName: "Ridopti",

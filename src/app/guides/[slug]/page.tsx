@@ -39,7 +39,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <nav aria-label="Fil d'Ariane" className="mb-6 text-sm text-asphalt-400">
         <Link href="/" className="hover:text-asphalt-100">Accueil</Link> / <Link href="/guides" className="hover:text-asphalt-100">Guides</Link>
@@ -69,7 +69,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
           </p>
         </article>
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-          <div className="rounded-2xl border border-asphalt-800 bg-asphalt-900 p-5">
+          <div className="rounded-[1.75rem] bg-white shadow-soft ring-1 ring-black/[0.05] p-5">
             <p className="font-display text-xl font-bold uppercase text-asphalt-100">
               {isPrelaunch() ? "Le comparateur arrive" : "Compare les prix"}
             </p>

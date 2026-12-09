@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function GuidesPage() {
   return (
-    <div className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:py-14">
+    <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 sm:py-24">
       <PageHeader
         eyebrow="Guides d'achat"
         title="Bien choisir son équipement moto"

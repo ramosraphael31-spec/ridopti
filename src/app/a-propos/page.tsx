@@ -15,7 +15,7 @@ const VALUES = [
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-6xl space-y-14 px-4 py-10 sm:py-14">
+    <div className="mx-auto max-w-6xl space-y-14 px-4 py-12 sm:px-6 sm:py-24">
       <PageHeader
         eyebrow="À propos"
         title="Pensé pour les motards"
@@ -40,7 +40,7 @@ export default function AboutPage() {
         </Prose>
         <ul className="space-y-4">
           {VALUES.map(([t, d]) => (
-            <li key={t} className="rounded-2xl border border-asphalt-800 bg-asphalt-900 p-5">
+            <li key={t} className="rounded-[1.75rem] bg-white shadow-soft ring-1 ring-black/[0.05] p-5">
               <p className="font-display text-xl font-bold uppercase text-best-text">{t}</p>
               <p className="mt-1 text-sm leading-relaxed text-asphalt-300">{d}</p>
             </li>

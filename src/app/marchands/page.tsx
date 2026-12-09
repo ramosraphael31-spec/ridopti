@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactEmail, PageHeader } from "@/components/editorial";
+import { BrowserFrame, BrowserListingScreen } from "@/components/mockups";
 import { CATEGORIES } from "@/lib/categories";
 import { isPrelaunch } from "@/lib/site";
 
@@ -50,8 +51,9 @@ const FEED_FIELDS = [
 
 export default function MerchantsPage() {
   return (
-    <div className="mx-auto max-w-6xl space-y-16 px-4 py-10 sm:py-14">
-      <PageHeader
+    <div className="mx-auto max-w-6xl space-y-24 overflow-x-clip px-4 py-12 sm:px-6 sm:py-24">
+      <section className="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+        <PageHeader
         eyebrow="Espace marchands"
         title={
           <>
@@ -61,6 +63,16 @@ export default function MerchantsPage() {
         }
         intro="Ridopti aide les motards à trouver le bon équipement, dans la bonne taille, au meilleur prix livré. Le visiteur qui clique vers votre boutique a déjà choisi son modèle et sa taille."
       />
+        <figure className="relative">
+          <div aria-hidden className="pointer-events-none absolute -inset-10 rounded-full bg-best/15 blur-[90px]" />
+          <div className="relative overflow-hidden rounded-2xl lg:rotate-1">
+            <BrowserFrame url="ridopti.fr/casques-integraux">
+              <BrowserListingScreen />
+            </BrowserFrame>
+          </div>
+          <figcaption className="relative mt-4 text-center text-xs text-asphalt-400">Aperçu d&apos;une page catégorie · produits et marchands fictifs</figcaption>
+        </figure>
+      </section>
 
       <section className="grid gap-6 lg:grid-cols-3">
         <Fact label="Spécialisation" value="100 % moto" text={CATEGORIES.map((c) => c.plural.toLowerCase()).join(", ") + "."} />
@@ -72,7 +84,7 @@ export default function MerchantsPage() {
         <h2 className="font-display text-3xl font-extrabold uppercase text-asphalt-100">Nos engagements</h2>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {COMMITMENTS.map((c, i) => (
-            <li key={c.title} className="rounded-2xl border border-asphalt-800 bg-asphalt-900 p-5">
+            <li key={c.title} className="rounded-[1.75rem] bg-white shadow-soft ring-1 ring-black/[0.05] p-5">
               <p className="font-display text-sm font-bold text-best-text">0{i + 1}</p>
               <h3 className="mt-1 font-display text-xl font-bold uppercase text-asphalt-100">{c.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-asphalt-300">{c.text}</p>
@@ -102,7 +114,7 @@ export default function MerchantsPage() {
         </div>
         <div className="space-y-4">
           <h2 className="font-display text-3xl font-extrabold uppercase text-asphalt-100">Données de flux utiles</h2>
-          <dl className="divide-y divide-asphalt-800 rounded-2xl border border-asphalt-800 bg-asphalt-900">
+          <dl className="divide-y divide-asphalt-800 rounded-[1.75rem] bg-white shadow-soft ring-1 ring-black/[0.05]">
             {FEED_FIELDS.map(([k, v]) => (
               <div key={k} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-4 px-5 py-3 text-sm">
                 <dt className="font-semibold text-asphalt-100">{k}</dt>
@@ -113,7 +125,7 @@ export default function MerchantsPage() {
         </div>
       </section>
 
-      <section className="space-y-4 rounded-3xl border border-asphalt-700 bg-asphalt-900 p-6 sm:p-10">
+      <section className="space-y-4 rounded-[2rem] bg-white shadow-soft ring-1 ring-black/[0.05] p-6 sm:p-10">
         <h2 className="font-display text-3xl font-extrabold uppercase text-asphalt-100">Où en est Ridopti ?</h2>
         <p className="max-w-3xl leading-relaxed text-asphalt-300">
           {isPrelaunch()
@@ -131,7 +143,7 @@ export default function MerchantsPage() {
 
 function Fact({ label, value, text }: { label: string; value: string; text: string }) {
   return (
-    <div className="rounded-2xl border border-asphalt-800 bg-asphalt-900 p-5">
+    <div className="rounded-[1.75rem] bg-white shadow-soft ring-1 ring-black/[0.05] p-5">
       <p className="text-xs font-semibold uppercase tracking-wider text-asphalt-400">{label}</p>
       <p className="mt-1 font-display text-3xl font-extrabold uppercase text-asphalt-100">{value}</p>
       <p className="mt-2 text-sm text-asphalt-300">{text}</p>

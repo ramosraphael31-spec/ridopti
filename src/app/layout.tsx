@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, Inter } from "next/font/google";
+import { Barlow_Condensed, Geist } from "next/font/google";
 import { ConsentBanner } from "@/components/consent";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const body = Inter({ variable: "--font-body", subsets: ["latin"] });
+const body = Geist({ variable: "--font-body", subsets: ["latin"] });
 const display = Barlow_Condensed({ variable: "--font-display-face", subsets: ["latin"], weight: ["600", "700", "800"] });
 
 export const metadata: Metadata = {

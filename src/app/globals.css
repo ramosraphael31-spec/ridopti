@@ -58,3 +58,40 @@ body {
 .no-scrollbar {
   scrollbar-width: none;
 }
+
+@keyframes marquee {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes float {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -12px, 0); }
+}
+
+/* Apparition au scroll (voir components/reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 2.5rem, 0);
+  filter: blur(6px);
+  transition: opacity 900ms var(--ease-spring), transform 900ms var(--ease-spring), filter 900ms var(--ease-spring);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Fond quadrillé très léger du hero */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(22 24 27 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(22 24 27 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  .animate-float, .animate-float-slow, .animate-marquee { animation: none; }
+}

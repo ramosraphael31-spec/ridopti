@@ -15,11 +15,11 @@ const TOPICS = [
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-4xl space-y-10 px-4 py-10 sm:py-14">
+    <div className="mx-auto max-w-4xl space-y-10 px-4 py-12 sm:px-6 sm:py-24">
       <PageHeader eyebrow="Contact" title="Écris-nous" intro="Une seule adresse, lue par une vraie personne." />
       <ul className="grid gap-4 sm:grid-cols-3">
         {TOPICS.map((t) => (
-          <li key={t.title} className="flex flex-col gap-3 rounded-2xl border border-asphalt-800 bg-asphalt-900 p-5">
+          <li key={t.title} className="flex flex-col gap-3 rounded-[1.75rem] bg-white shadow-soft ring-1 ring-black/[0.05] p-5">
             <h2 className="font-display text-xl font-bold uppercase text-asphalt-100">{t.title}</h2>
             <p className="flex-1 text-sm leading-relaxed text-asphalt-300">{t.text}</p>
             <ContactEmail subject={t.subject} className="break-all text-sm font-semibold text-best-text underline underline-offset-4" />

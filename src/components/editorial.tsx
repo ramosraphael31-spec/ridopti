@@ -1,13 +1,13 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { legalInfo } from "@/lib/site";
 import { Todo } from "./legal-page";
+import { Eyebrow, PillButton } from "./ui";
 
 export function PageHeader({ eyebrow, title, intro }: { eyebrow?: string; title: ReactNode; intro?: ReactNode }) {
   return (
-    <header className="space-y-4">
-      {eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.18em] text-best-text">{eyebrow}</p>}
-      <h1 className="font-display text-4xl font-extrabold uppercase leading-[0.95] text-asphalt-100 sm:text-5xl">{title}</h1>
+    <header className="space-y-6">
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+      <h1 className="font-display text-[2.6rem] font-extrabold uppercase leading-[0.9] text-asphalt-100 sm:text-7xl">{title}</h1>
       {intro && <p className="max-w-2xl text-lg leading-relaxed text-asphalt-300">{intro}</p>}
     </header>
   );
@@ -33,32 +33,30 @@ export function ContactEmail({ subject, className }: { subject?: string; classNa
 }
 
 export function ButtonLink({ href, children, variant = "primary" }: { href: string; children: ReactNode; variant?: "primary" | "ghost" }) {
-  const cls =
-    variant === "primary"
-      ? "bg-best text-best-ink hover:bg-best-hover"
-      : "border border-asphalt-600 text-asphalt-100 hover:border-asphalt-400 hover:bg-asphalt-850";
   return (
-    <Link href={href} className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-colors ${cls}`}>
+    <PillButton href={href} variant={variant}>
       {children}
-    </Link>
+    </PillButton>
   );
 }
 
 /** Bandeau d'appel aux marchands, réutilisé en bas des pages éditoriales. */
 export function MerchantBand() {
   return (
-    <section className="relative overflow-hidden rounded-3xl border border-asphalt-700 bg-asphalt-900 p-6 sm:p-10">
-      <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-best/15 blur-3xl" />
-      <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
-        <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-best-text">Marchands & plateformes</p>
-          <h2 className="font-display text-3xl font-extrabold uppercase leading-none text-asphalt-100">Référencez votre catalogue</h2>
-          <p className="max-w-xl text-asphalt-300">
+    <section className="relative overflow-hidden rounded-[2.5rem] bg-[#0e0f11] p-8 sm:p-14">
+      <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-best/25 blur-[110px]" />
+      <div className="relative grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+        <div className="space-y-4">
+          <Eyebrow tone="dark">Marchands & plateformes</Eyebrow>
+          <h2 className="font-display text-4xl font-extrabold uppercase leading-[0.9] text-white sm:text-5xl">Référencez votre catalogue</h2>
+          <p className="max-w-xl text-white/60">
             Ridopti travaille uniquement avec les flux officiels des programmes d&apos;affiliation, dans le respect des conditions de
             chaque marchand.
           </p>
         </div>
-        <ButtonLink href="/marchands">Devenir partenaire →</ButtonLink>
+        <PillButton href="/marchands" variant="light">
+          Devenir partenaire
+        </PillButton>
       </div>
     </section>
   );

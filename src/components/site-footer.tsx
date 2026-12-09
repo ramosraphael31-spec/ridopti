@@ -9,7 +9,7 @@ export function SiteFooter() {
   const prelaunch = isPrelaunch();
   const analytics = !!process.env.NEXT_PUBLIC_ANALYTICS_SCRIPT;
   return (
-    <footer className="mt-20 border-t border-asphalt-800 bg-asphalt-900 text-sm text-asphalt-400">
+    <footer className="relative mt-24 overflow-hidden border-t border-asphalt-800 bg-white text-sm text-asphalt-400">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
         <div className="space-y-4">
           <Link href="/" className="flex items-center gap-2" aria-label="Ridopti, accueil">
@@ -39,6 +39,9 @@ export function SiteFooter() {
           {analytics && <ManageConsentLink />}
         </FooterCol>
       </div>
+      <p aria-hidden className="pointer-events-none select-none px-4 text-center font-display text-[22vw] font-extrabold uppercase italic leading-[0.75] tracking-tight text-asphalt-950 lg:text-[19rem]">
+        Rid<span className="text-best/15">opti</span>
+      </p>
       <div className="border-t border-asphalt-800">
         <p className="mx-auto max-w-6xl px-4 py-5 text-xs leading-relaxed text-asphalt-400">
           {prelaunch

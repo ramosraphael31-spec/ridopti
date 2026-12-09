@@ -18,6 +18,10 @@ offres des marchands **classées par prix total livré** et touche une commissio
 6. [Checklist de mise en production](#checklist-de-mise-en-production)
 7. [Arborescence](#arborescence)
 
+> **Deux modes** (variable `SITE_MODE`) :
+> - `prelaunch` (**par défaut**) : vitrine « comparateur bientôt disponible » pour faire valider les programmes d'affiliation : accueil, guides d'achat, méthode, espace marchands, contact, pages légales. **Aucune base de données nécessaire** : Vercel seul suffit. Catalogue, `/go` et crons sont fermés (404).
+> - `live` : comparateur complet (Supabase + worker).
+
 Docs associées : [`docs/connecteurs.md`](docs/connecteurs.md) · [`docs/ajouter-un-marchand.md`](docs/ajouter-un-marchand.md) · [`TODO.md`](TODO.md)
 
 ---
@@ -112,6 +116,15 @@ docker run -d --name ridopti-pg -e POSTGRES_USER=ridopti -e POSTGRES_PASSWORD=ri
 
 ## Déploiement
 
+### 0. Mise en ligne de la vitrine (mode `prelaunch`, Vercel seul)
+
+1. Vercel → **Add New Project** → importer le dépôt, **Root Directory = `ridopti`**, plan **Pro**.
+2. Variables d'environnement : `SITE_MODE=prelaunch`, `NEXT_PUBLIC_SITE_URL` (ton domaine), `LEGAL_PUBLISHER_NAME`, `LEGAL_SIRET`, `LEGAL_ADDRESS`, `LEGAL_PHONE`, `CONTACT_EMAIL`.
+3. Deploy, puis brancher le domaine (Settings → Domains) et vérifier qu'aucun repère jaune « À COMPLÉTER » ne reste sur `/mentions-legales` et `/confidentialite`.
+4. Soumettre `/sitemap.xml` dans Google Search Console, puis candidater sur Awin et Kwanko.
+
+Les étapes 1 à 3 ci-dessous servent au passage en `live`.
+
 ### 1. Supabase
 
 1. Créer un projet (région UE, ex. Francfort).
@@ -137,6 +150,16 @@ docker run -d --name ridopti-pg -e POSTGRES_USER=ridopti -e POSTGRES_PASSWORD=ri
 - Une seule instance suffit. Plusieurs instances sont sans danger grâce à `SKIP LOCKED`.
 
 ## Checklist de mise en production
+
+### Vitrine (`prelaunch`)
+
+- [ ] Plan Vercel **Pro**, domaine branché, `NEXT_PUBLIC_SITE_URL` à jour
+- [ ] `LEGAL_*` et `CONTACT_EMAIL` renseignés : plus aucun repère jaune sur le site
+- [ ] Adresse email de contact créée et relevée (les responsables affiliation écrivent là)
+- [ ] Guides relus par toi (tu es le motard : corrige ce qui ne colle pas à ta pratique)
+- [ ] `/sitemap.xml` soumis dans Google Search Console
+
+### Comparateur (`live`)
 
 - [ ] Projet Vercel en plan **Pro** (usage commercial)
 - [ ] Mentions légales, CGU et confidentialité complétées (champs `[À COMPLÉTER]` en jaune)

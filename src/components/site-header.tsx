@@ -1,8 +1,44 @@
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/categories";
+import { isPrelaunch } from "@/lib/site";
 import { Logo } from "./logo";
 
+export const PRELAUNCH_NAV = [
+  { href: "/guides", label: "Guides d'achat" },
+  { href: "/comment-on-classe-les-offres", label: "Notre méthode" },
+  { href: "/marchands", label: "Marchands" },
+  { href: "/contact", label: "Contact" },
+];
+
+function PrelaunchHeader() {
+  return (
+    <header className="sticky top-0 z-30 border-b border-asphalt-800 bg-asphalt-950/90 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3">
+        <Logo />
+        <nav aria-label="Navigation principale" className="ml-auto hidden items-center gap-6 text-sm font-medium text-asphalt-300 md:flex">
+          {PRELAUNCH_NAV.map((l) => (
+            <Link key={l.href} href={l.href} className="transition-colors hover:text-asphalt-100">
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+        <span className="ml-auto rounded-full border border-best/40 bg-best/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-best md:ml-0">
+          Bientôt disponible
+        </span>
+      </div>
+      <nav aria-label="Navigation principale" className="no-scrollbar mx-auto flex max-w-6xl gap-5 overflow-x-auto px-4 pb-3 text-sm font-medium text-asphalt-300 md:hidden">
+        {PRELAUNCH_NAV.map((l) => (
+          <Link key={l.href} href={l.href} className="shrink-0 hover:text-asphalt-100">
+            {l.label}
+          </Link>
+        ))}
+      </nav>
+    </header>
+  );
+}
+
 export function SiteHeader() {
+  if (isPrelaunch()) return <PrelaunchHeader />;
   return (
     <header className="sticky top-0 z-30 border-b border-asphalt-800 bg-asphalt-950/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">

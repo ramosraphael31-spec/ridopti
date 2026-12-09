@@ -1,4 +1,5 @@
 import { eq } from "drizzle-orm";
+import { isPrelaunch } from "@/lib/site";
 import { after, type NextRequest } from "next/server";
 import { getConfig } from "@/lib/config";
 import { getDb } from "@/lib/db";
@@ -14,6 +15,7 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
  * - Aucune donnée personnelle : ni IP, ni User-Agent complet, ni cookie.
  */
 export async function GET(request: NextRequest, ctx: RouteContext<"/go/[offerId]">) {
+  if (isPrelaunch()) return new Response("Not found", { status: 404 }); // catalogue fermé en pré-lancement
   const { offerId } = await ctx.params;
   const home = new URL("/", request.url);
   if (!UUID_RE.test(offerId)) return Response.redirect(home, 302);

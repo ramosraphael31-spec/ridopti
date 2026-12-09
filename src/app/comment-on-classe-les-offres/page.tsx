@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import { LegalPage } from "@/components/legal-page";
+import { LegalPage, PrelaunchNotice } from "@/components/legal-page";
 
 export const metadata: Metadata = {
   title: "Comment on classe les offres",
   description: "Critère de classement des offres sur Ridopti, fraîcheur des prix et rémunération par commission.",
+  alternates: { canonical: "/comment-on-classe-les-offres" },
 };
 
 export default function RankingPage() {
   return (
     <LegalPage title="Comment on classe les offres" updated="9 décembre 2026">
+      <PrelaunchNotice />
       <p>
         Ridopti est un <strong>comparateur de prix</strong> d&apos;équipement moto. Cette page répond aux obligations
         d&apos;information des plateformes en ligne et comparateurs (Code de la consommation, articles L111-7, L111-7-1 et D111-7

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isPrelaunch } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RankingDisclosure } from "@/components/disclosure";
@@ -8,10 +9,12 @@ import { formatPrice } from "@/lib/money";
 import { getListing } from "@/lib/queries/catalog";
 
 export function generateStaticParams() {
+  if (isPrelaunch()) return [{ section: LISTING_PAGES[0].slug }];
   return LISTING_PAGES.map((l) => ({ section: l.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[section]">): Promise<Metadata> {
+  if (isPrelaunch()) return {};
   const { section } = await params;
   const listing = findListing(section);
   if (!listing) return {};
@@ -26,6 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/[section]">): Pro
 
 /** Vérification hors Suspense : une catégorie inconnue renvoie un vrai 404. */
 export default async function ListingPage({ params }: PageProps<"/[section]">) {
+  if (isPrelaunch()) notFound(); // mode « bientôt disponible » : catalogue fermé
   const { section } = await params;
   const listing = findListing(section);
   if (!listing) notFound();

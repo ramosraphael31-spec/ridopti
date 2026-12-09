@@ -4,13 +4,16 @@ Tout ce qui bloquait a été **mocké** pour que le MVP tourne de bout en bout. 
 
 ## Bloquant avant mise en ligne
 
-- [ ] **Mentions légales** : nom, statut auto-entrepreneur, SIRET, adresse, email de contact, directeur de publication. Remplacer les `[À COMPLÉTER]` dans `src/app/mentions-legales`, `cgu`, `confidentialite`.
-- [ ] **Médiateur de la consommation** : utile seulement si tu vends des services aux consommateurs. Pour un comparateur gratuit, a priori non requis. À confirmer, puis retirer ou compléter la mention.
+- [ ] **Identité légale** dans les variables Vercel : `LEGAL_PUBLISHER_NAME`, `LEGAL_SIRET`, `LEGAL_ADDRESS`, `LEGAL_PHONE` (exigé par la LCEN pour un professionnel), `CONTACT_EMAIL`. Tant qu'une valeur manque, elle s'affiche en jaune sur le site.
+- [ ] **Relecture juridique** des CGU, mentions légales et politique de confidentialité : rédigées avec soin, mais pas par un avocat. Le médiateur de la consommation n'est pas mentionné : Ridopti ne vend rien aux consommateurs.
+- [ ] **Relire les guides d'achat** (`src/content/guides.tsx`) : normes et réglementation vérifiées au mieux, à confronter à ton expérience de motard.
 - [ ] **Adresse** : en auto-entrepreneur, elle doit apparaître dans les mentions légales. Pour ne pas afficher ton domicile, prends une adresse de domiciliation.
 - [ ] **Hébergeurs** à citer : Vercel (OK), Supabase (région à préciser), Railway pour le worker (recommandé, plus simple que Fly.io pour un seul process Node).
 - [ ] **Compte admin Supabase** : créer l'utilisateur et définir `ADMIN_EMAIL`.
 - [ ] **Plan Vercel Pro** (≈ 20 $/mois) : le plan Hobby est réservé à un usage personnel non commercial, et un site affilié est commercial. Le Pro lève aussi la limite d'un cron par jour.
-- [ ] **Pas de mise en ligne publique avec les marchands de démo** : les programmes regardent le site avant de valider, et un site vide ou fictif est refusé. Piste : une version publique avec 5 à 10 guides d'achat et la mention « comparateur bientôt disponible », puis candidatures Awin et Kwanko (Motoblouz, Le Motard Bleu) une fois en ligne.
+- [x] **Vitrine « bientôt disponible »** (`SITE_MODE=prelaunch`, par défaut) : 5 guides d'achat, méthode, espace marchands, contact, pages légales. Les marchands de démo ne sont jamais exposés dans ce mode.
+- [ ] Après mise en ligne : candidatures Awin et Kwanko, puis Motoblouz et Le Motard Bleu.
+- [ ] **Plus de guides** (objectif 10) : pantalons, intercoms, tailles, équipement pluie, passager…
 
 ## Plateformes d'affiliation (clés API)
 

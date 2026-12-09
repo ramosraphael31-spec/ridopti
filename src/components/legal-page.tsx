@@ -1,14 +1,35 @@
+import { isPrelaunch } from "@/lib/site";
+import { proseCls } from "./editorial";
+
 export function LegalPage({ title, updated, children }: { title: string; updated: string; children: React.ReactNode }) {
   return (
-    <article className="mx-auto max-w-3xl space-y-4 px-4 py-8 leading-relaxed text-asphalt-300 [&_a]:underline [&_h2]:mt-8 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:uppercase [&_h2]:text-asphalt-100 [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-asphalt-100">
-      <h1 className="font-display text-4xl font-extrabold uppercase text-asphalt-100">{title}</h1>
-      <p className="text-sm text-asphalt-400">Dernière mise à jour : {updated}</p>
-      {children}
+    <article className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+      <header className="mb-8 space-y-3 border-b border-asphalt-800 pb-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-best">Informations</p>
+        <h1 className="font-display text-4xl font-extrabold uppercase leading-[0.95] text-asphalt-100 sm:text-5xl">{title}</h1>
+        <p className="text-sm text-asphalt-400">Dernière mise à jour : {updated}</p>
+      </header>
+      <div className={proseCls}>{children}</div>
     </article>
   );
 }
 
-/** Champ à compléter : visible en jaune tant qu'il n'est pas rempli (voir TODO.md). */
+/** Rappel affiché en tête des pages qui décrivent le comparateur tant qu'il n'est pas ouvert. */
+export function PrelaunchNotice() {
+  if (!isPrelaunch()) return null;
+  return (
+    <p className="rounded-2xl border border-best/30 bg-best/5 p-4 text-sm text-asphalt-100">
+      Le comparateur Ridopti est en préparation. Cette page décrit les règles qui s&apos;appliqueront dès son ouverture.
+    </p>
+  );
+}
+
+/** Valeur manquante : visible en jaune tant qu'elle n'est pas renseignée (voir TODO.md). */
 export function Todo({ children }: { children: React.ReactNode }) {
   return <mark className="rounded bg-warn/20 px-1 text-warn">[À COMPLÉTER : {children}]</mark>;
+}
+
+/** Affiche la valeur si elle existe, sinon le repère « à compléter ». */
+export function Field({ value, todo }: { value: string | null; todo: string }) {
+  return value ? <>{value}</> : <Todo>{todo}</Todo>;
 }

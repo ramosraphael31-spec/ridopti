@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isPrelaunch } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RankingDisclosure } from "@/components/disclosure";
@@ -21,6 +22,7 @@ async function load(params: PageProps<"/[section]/[slug]">["params"]) {
 }
 
 export async function generateMetadata({ params }: PageProps<"/[section]/[slug]">): Promise<Metadata> {
+  if (isPrelaunch()) return {};
   const data = await load(params);
   if (!data) return { title: "Produit introuvable" };
   const { product: p } = data;
@@ -41,6 +43,7 @@ export async function generateMetadata({ params }: PageProps<"/[section]/[slug]"
  * generateStaticParams ne peut pas être vide avec Cache Components : fiche de repli si base vide.
  */
 export async function generateStaticParams() {
+  if (isPrelaunch()) return [{ section: "casque", slug: "__aucun-produit__" }];
   const paths = await getAllProductPaths();
   return paths.length ? paths.map((r) => ({ section: r.category, slug: r.slug })) : [{ section: "casque", slug: "__aucun-produit__" }];
 }
@@ -50,6 +53,7 @@ export async function generateStaticParams() {
  * streaming et renvoie un vrai 404 (pas une « soft 404 » 200 + noindex). La lecture est en cache.
  */
 export default async function ProductRoute({ params }: PageProps<"/[section]/[slug]">) {
+  if (isPrelaunch()) notFound(); // mode « bientôt disponible » : catalogue fermé
   const data = await load(params);
   if (!data) notFound();
   return <ProductContent data={data} />;

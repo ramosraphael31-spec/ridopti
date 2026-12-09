@@ -1,4 +1,6 @@
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { isPrelaunch } from "@/lib/site";
 import { Suspense } from "react";
 import { ProductCard } from "@/components/product-card";
 import { searchProducts } from "@/lib/queries/catalog";
@@ -9,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function SearchPage(props: PageProps<"/recherche">) {
+  if (isPrelaunch()) notFound(); // mode « bientôt disponible » : catalogue fermé
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-4 py-6">
       <Suspense fallback={<p className="text-asphalt-400">Recherche…</p>}>

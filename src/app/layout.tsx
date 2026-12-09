@@ -3,6 +3,7 @@ import { Barlow_Condensed, Inter } from "next/font/google";
 import { ConsentBanner } from "@/components/consent";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 const body = Inter({ variable: "--font-body", subsets: ["latin"] });
@@ -10,10 +11,11 @@ const display = Barlow_Condensed({ variable: "--font-display-face", subsets: ["l
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: { default: "Ridopti — l'équipement moto au meilleur prix", template: "%s | Ridopti" },
-  description:
-    "Casques, blousons, gants, bottes : Ridopti compare les prix des marchands moto, frais de port compris, taille par taille.",
+  title: { default: `Ridopti : ${SITE.tagline.toLowerCase()}`, template: "%s | Ridopti" },
+  description: SITE.description,
+  applicationName: "Ridopti",
   openGraph: { siteName: "Ridopti", locale: "fr_FR", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -29,7 +31,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
-        <ConsentBanner />
+        {/* Bandeau seulement s'il y a un traceur à consentir (analytics configuré) : sinon rien à demander. */}
+        {process.env.NEXT_PUBLIC_ANALYTICS_SCRIPT && <ConsentBanner />}
       </body>
     </html>
   );

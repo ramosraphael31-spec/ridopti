@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
+import { isPrelaunch } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { RankingDisclosure } from "@/components/disclosure";
 import { ListingExplorer } from "@/components/listing-explorer";
 import { getBrandProducts, getBrands } from "@/lib/queries/catalog";
 
 export async function generateStaticParams() {
+  if (isPrelaunch()) return [{ brand: "shark" }];
   const brands = await getBrands();
   // generateStaticParams ne peut pas être vide avec Cache Components : marque de repli si base vide.
   return brands.length ? brands.map((b) => ({ brand: b.brandSlug })) : [{ brand: "shark" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/marque/[brand]">): Promise<Metadata> {
+  if (isPrelaunch()) return {};
   const { brand } = await params;
   const products = await getBrandProducts(brand);
   if (!products.length) return { title: "Marque introuvable" };
@@ -24,6 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/marque/[brand]">)
 
 /** Vérification hors Suspense : une marque inconnue renvoie un vrai 404. */
 export default async function BrandPage({ params }: PageProps<"/marque/[brand]">) {
+  if (isPrelaunch()) notFound(); // mode « bientôt disponible » : catalogue fermé
   const { brand } = await params;
   const products = await getBrandProducts(brand);
   if (!products.length) notFound();

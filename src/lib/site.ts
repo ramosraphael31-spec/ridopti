@@ -32,7 +32,7 @@ const env = (k: string) => {
 const PUBLISHER_DEFAULTS = {
   publisher: "Raphaël RAMOS",
   siret: "880 899 646 00033",
-  address: "8 rue Berthie Albrecht, 31300 Toulouse, France",
+  address: "8 rue Berthy Albrecht, 31300 Toulouse, France",
   phone: "07 81 06 36 54",
   contactEmail: "contact.rekur@gmail.com",
 } as const;

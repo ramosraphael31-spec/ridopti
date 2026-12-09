@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Charte Ridopti : base asphalte, accent orange réservé au MEILLEUR PRIX et aux actions.
+ * Ne pas utiliser l'orange pour la décoration : il doit rester le signal "c'est ici le moins cher".
+ */
+@theme {
+  --color-asphalt-950: #0b0c0e;
+  --color-asphalt-900: #111315;
+  --color-asphalt-850: #17191c;
+  --color-asphalt-800: #1e2125;
+  --color-asphalt-700: #2a2e33;
+  --color-asphalt-600: #3a3f46;
+  --color-asphalt-400: #8a9099;
+  --color-asphalt-300: #a9aeb5;
+  --color-asphalt-100: #e9e7e3;
+  --color-best: #ff6a13;
+  --color-best-hover: #ff8a45;
+  --color-best-line: #f2660f;
+  --color-best-ink: #160a02;
+  --color-ok: #3ccf7a;
+  --color-warn: #f5c542;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  background: var(--color-asphalt-950);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-asphalt-950);
+  color: var(--color-asphalt-100);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Chiffres alignés pour les prix */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-best);
+  outline-offset: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
 }

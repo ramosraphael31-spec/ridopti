@@ -1,0 +1,14 @@
+# Worker d'import Ridopti (Railway, Fly.io, n'importe quel hôte Docker).
+# Process long-vivant : consomme la file feed_runs, importe les flux en streaming.
+FROM node:22-slim
+WORKDIR /app
+ENV NODE_ENV=production
+COPY package.json package-lock.json ./
+RUN npm ci --include=dev --ignore-scripts
+COPY tsconfig.json ./
+COPY src ./src
+COPY worker ./worker
+COPY scripts ./scripts
+COPY drizzle ./drizzle
+COPY fixtures ./fixtures
+CMD ["npx", "tsx", "worker/index.ts"]

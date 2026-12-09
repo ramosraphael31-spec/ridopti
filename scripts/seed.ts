@@ -73,9 +73,9 @@ if (demo) {
 
 await closeDb();
 
-function summarize(s: Record<string, unknown>) {
-  const { errors, ...rest } = s as { errors: unknown[] };
-  return { ...rest, errorSamples: (errors as unknown[]).length };
+function summarize(s: { errors: unknown[] }) {
+  const { errors, ...rest } = s;
+  return { ...rest, errorSamples: errors.length };
 }
 
 /**

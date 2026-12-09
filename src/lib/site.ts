@@ -32,7 +32,8 @@ const env = (k: string) => {
 const PUBLISHER_DEFAULTS = {
   publisher: "Raphaël RAMOS",
   siret: "880 899 646 00033",
-  address: "Toulouse, France",
+  address: "8 rue Berthie Albrecht, 31300 Toulouse, France",
+  phone: "07 81 06 36 54",
   contactEmail: "contact.rekur@gmail.com",
 } as const;
 
@@ -46,7 +47,7 @@ export function legalInfo() {
     siret: env("LEGAL_SIRET") ?? PUBLISHER_DEFAULTS.siret,
     address: env("LEGAL_ADDRESS") ?? PUBLISHER_DEFAULTS.address,
     /** Exigé par la LCEN (art. 6-III) pour un éditeur professionnel personne physique. */
-    phone: env("LEGAL_PHONE"),
+    phone: env("LEGAL_PHONE") ?? PUBLISHER_DEFAULTS.phone,
     contactEmail: env("CONTACT_EMAIL") ?? PUBLISHER_DEFAULTS.contactEmail,
     /** Ex. « TVA non applicable, art. 293 B du CGI » (franchise en base des micro-entrepreneurs). */
     vatNote: env("LEGAL_VAT_NOTE") ?? "TVA non applicable, art. 293 B du CGI",

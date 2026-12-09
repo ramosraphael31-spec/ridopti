@@ -32,6 +32,6 @@ describe("site mode", () => {
     const l = legalInfo();
     expect(l.siret).toBe("880 899 646 00033");
     expect(l.publisher).toBe("Raphaël RAMOS");
-    expect(l.phone).toBeNull();
+    expect(l.phone).toBe("07 81 06 36 54");
   });
 });

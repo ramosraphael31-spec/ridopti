@@ -6,6 +6,7 @@ Tout ce qui bloquait a été **mocké** pour que le MVP tourne de bout en bout. 
 
 - [x] **Identité légale** : nom, SIRET, adresse, téléphone et email intégrés (`src/lib/site.ts`).
 - [ ] **Relecture juridique** des CGU, mentions légales et politique de confidentialité : rédigées avec soin, mais pas par un avocat. Le médiateur de la consommation n'est pas mentionné : Ridopti ne vend rien aux consommateurs.
+- [ ] **Réglementation pays par pays** (`src/content/law.tsx`) : établie d'après presse spécialisée et assureurs, à confronter aux textes officiels. Points ouverts : date de l'obligation des bottes en Belgique (2011 ou 2024), réforme italienne (gants + dorsale sur autoroute) à suivre, numéro exact du décret espagnol de 2026. Revoir `LAW_CHECKED_ON` à chaque mise à jour.
 - [ ] **Relire les guides d'achat** (`src/content/guides.tsx`) : normes et réglementation vérifiées au mieux, à confronter à ton expérience de motard.
 - [ ] **Hébergeurs** à citer : Vercel (OK), Supabase (région à préciser), Railway pour le worker (recommandé, plus simple que Fly.io pour un seul process Node).
 - [ ] **Compte admin Supabase** : créer l'utilisateur et définir `ADMIN_EMAIL`.

@@ -153,15 +153,15 @@ Les étapes 1 à 3 ci-dessous servent au passage en `live`.
 
 ### Vitrine (`prelaunch`)
 
-- [ ] Plan Vercel **Pro**, domaine branché, `NEXT_PUBLIC_SITE_URL` à jour
-- [ ] `LEGAL_*` et `CONTACT_EMAIL` renseignés : plus aucun repère jaune sur le site
+- [ ] Domaine branché, `NEXT_PUBLIC_SITE_URL` à jour (le plan Hobby suffit tant que le site ne gagne rien)
+- [x] Identité légale renseignée (valeurs par défaut dans `src/lib/site.ts`, surchargeables par `LEGAL_*`)
 - [ ] Adresse email de contact créée et relevée (les responsables affiliation écrivent là)
 - [ ] Guides relus par toi (tu es le motard : corrige ce qui ne colle pas à ta pratique)
 - [ ] `/sitemap.xml` soumis dans Google Search Console
 
 ### Comparateur (`live`)
 
-- [ ] Projet Vercel en plan **Pro** (usage commercial)
+- [ ] ⚠️ **Passer le projet Vercel en plan Pro AVANT d'activer `SITE_MODE=live`** (Hobby = usage non commercial interdit dès qu'un lien d'affiliation rapporte)
 - [ ] Mentions légales, CGU et confidentialité complétées (champs `[À COMPLÉTER]` en jaune)
 - [ ] `CRON_SECRET` et `REVALIDATE_SECRET` générés (`openssl rand -hex 32`), identiques côté Vercel et worker pour le second
 - [ ] `ADMIN_DEV_BYPASS` absent ou `false` (l'app refuse de démarrer en production sinon)

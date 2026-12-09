@@ -4,13 +4,12 @@ Tout ce qui bloquait a été **mocké** pour que le MVP tourne de bout en bout. 
 
 ## Bloquant avant mise en ligne
 
-- [ ] **Identité légale** dans les variables Vercel : `LEGAL_PUBLISHER_NAME`, `LEGAL_SIRET`, `LEGAL_ADDRESS`, `LEGAL_PHONE` (exigé par la LCEN pour un professionnel), `CONTACT_EMAIL`. Tant qu'une valeur manque, elle s'affiche en jaune sur le site.
+- [x] **Identité légale** : nom, SIRET, adresse, téléphone et email intégrés (`src/lib/site.ts`).
 - [ ] **Relecture juridique** des CGU, mentions légales et politique de confidentialité : rédigées avec soin, mais pas par un avocat. Le médiateur de la consommation n'est pas mentionné : Ridopti ne vend rien aux consommateurs.
 - [ ] **Relire les guides d'achat** (`src/content/guides.tsx`) : normes et réglementation vérifiées au mieux, à confronter à ton expérience de motard.
-- [ ] **Adresse** : en auto-entrepreneur, elle doit apparaître dans les mentions légales. Pour ne pas afficher ton domicile, prends une adresse de domiciliation.
 - [ ] **Hébergeurs** à citer : Vercel (OK), Supabase (région à préciser), Railway pour le worker (recommandé, plus simple que Fly.io pour un seul process Node).
 - [ ] **Compte admin Supabase** : créer l'utilisateur et définir `ADMIN_EMAIL`.
-- [ ] **Plan Vercel Pro** (≈ 20 $/mois) : le plan Hobby est réservé à un usage personnel non commercial, et un site affilié est commercial. Le Pro lève aussi la limite d'un cron par jour.
+- [ ] ⚠️ **RAPPEL : passer Vercel en plan Pro (≈ 20 $/mois) AVANT d'activer `SITE_MODE=live`.** Hobby suffit pour la vitrine (aucun revenu), mais il interdit l'usage commercial : dès qu'un lien d'affiliation peut rapporter, il faut le Pro.
 - [x] **Vitrine « bientôt disponible »** (`SITE_MODE=prelaunch`, par défaut) : 5 guides d'achat, méthode, espace marchands, contact, pages légales. Les marchands de démo ne sont jamais exposés dans ce mode.
 - [ ] Après mise en ligne : candidatures Awin et Kwanko, puis Motoblouz et Le Motard Bleu.
 - [ ] **Plus de guides** (objectif 10) : pantalons, intercoms, tailles, équipement pluie, passager…

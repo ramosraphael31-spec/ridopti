@@ -11,7 +11,8 @@ import { ViewBeacon } from "@/components/view-beacon";
 import { categoryInfo, CATEGORY_IDS, LISTING_PAGES } from "@/lib/categories";
 import { getConfig } from "@/lib/config";
 import { formatPrice } from "@/lib/money";
-import { rankOffers } from "@/lib/pricing/engine";
+import { DEFAULT_MARKET } from "@/lib/market";
+import { offersForMarket, rankOffers } from "@/lib/pricing/engine";
 import { getAllProductPaths, getProductPage, type ProductPage } from "@/lib/queries/catalog";
 import { brandPath, productPath, siteUrl } from "@/lib/urls";
 
@@ -141,7 +142,10 @@ function Title({ p, name }: { p: ProductPage["product"]; name: string }) {
 /** Schema.org Product + AggregateOffer, calculé sur les offres réellement affichées. */
 function JsonLd({ data }: { data: ProductPage }) {
   const { product: p, offers, generatedAt } = data;
-  const ranked = rankOffers(offers, new Date(generatedAt), getConfig().OFFER_STALE_HOURS).filter((r) => r.bucket !== "stale");
+  // ridopti.fr : les données structurées décrivent les offres livrables en France.
+  const ranked = rankOffers(offersForMarket(offers, DEFAULT_MARKET), new Date(generatedAt), getConfig().OFFER_STALE_HOURS).filter(
+    (r) => r.bucket !== "stale",
+  );
   const eligible = ranked.filter((r) => r.bucket === "eligible");
   const pool = eligible.length ? eligible : ranked;
   if (!pool.length) return null;

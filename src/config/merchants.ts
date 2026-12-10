@@ -79,16 +79,42 @@ const base = {
   comparatorAllowed: null,
 } satisfies Partial<MerchantConfig>;
 
-/** Marchands réels à démarcher. Désactivés tant que le programme n'est pas validé. */
+/**
+ * Marchands réels. Désactivés tant que le programme n'est pas accepté ET le flux branché.
+ * `shipsTo` / `shippingRates` : à remplir depuis la page livraison du marchand avant de l'afficher
+ * hors de son pays (sinon il n'apparaît que dans son pays, avec le port de son flux).
+ * Statut des candidatures : docs/connecteurs.md.
+ */
 export const REAL_MERCHANTS: MerchantConfig[] = [
-  { ...base, id: "motoblouz", name: "Motoblouz", country: "FR", network: "kwanko", clickRefParam: "subid", notes: "Kwanko, jusqu'à 11 % annoncés. À confirmer." },
-  { ...base, id: "le-motard-bleu", name: "Le Motard Bleu", country: "FR", network: "awin", clickRefParam: "clickref", notes: "Awin." },
-  { ...base, id: "motobuykers", name: "Motobuykers", country: "ES", network: "awin", clickRefParam: "clickref", notes: "Plateforme à confirmer (7 % annoncés)." },
-  { ...base, id: "dafy-moto", name: "Dafy Moto", country: "FR", network: "awin", clickRefParam: "clickref", notes: "Plateforme à confirmer." },
-  { ...base, id: "motardinn", name: "Motardinn", country: "ES", network: "awin", clickRefParam: "clickref", notes: "Plateforme à confirmer (groupe Tradeinn)." },
-  { ...base, id: "fc-moto", name: "FC-Moto", country: "DE", network: "awin", clickRefParam: "clickref", notes: "Plateforme à confirmer." },
-  { ...base, id: "louis", name: "Louis", country: "DE", network: "awin", clickRefParam: "clickref", notes: "Plateforme à confirmer." },
-  { ...base, id: "icasque", name: "iCasque", country: "FR", network: "direct", notes: "Spécialiste casques — plateforme à confirmer." },
+  // --- Kwanko / NetAffiliation ---
+  { ...base, id: "motoblouz", name: "Motoblouz", country: "FR", network: "kwanko", clickRefParam: "subid", notes: "Kwanko / NetAffiliation. Compte éditeur Kwanko créé le 09/12/2026, candidature au programme à envoyer après validation." },
+
+  // --- Effinity (ex-Effiliation) ---
+  { ...base, id: "maxxess", name: "Maxxess", country: "FR", network: "effinity", clickRefParam: "effi_id", notes: "Effinity, ~6 % annoncés (annuaire, non vérifié). Inscription Effinity envoyée le 09/12/2026." },
+  { ...base, id: "speedway", name: "Speedway", country: "FR", network: "effinity", clickRefParam: "effi_id", notes: "Effinity. Inscription Effinity envoyée le 09/12/2026." },
+  { ...base, id: "dafy-moto", name: "Dafy Moto", country: "FR", network: "effinity", clickRefParam: "effi_id", notes: "Programme Effinity indiqué fermé : à démarcher en direct." },
+
+  // --- Awin (éditeur 3183134, compte actif le 09/12/2026) ---
+  { ...base, id: "polo-motorrad-de", name: "Polo Motorrad", country: "DE", network: "awin", clickRefParam: "clickref", comparatorAllowed: true, notes: "Awin DE, candidature envoyée le 09/12/2026. CG lues : comparateur autorisé ; commission hors TVA et hors port ; marque interdite en SEA (y compris fautes et variantes) ; codes promo Awin uniquement ; pas de co-branding. Livraison vers la France à vérifier (page « Versand ») avant de remplir shipsTo." },
+  { ...base, id: "polo-motorrad-ch", name: "Polo Motorrad", country: "CH", network: "awin", currency: "CHF", clickRefParam: "clickref", notes: "Awin CH, candidature envoyée le 09/12/2026. Prix en CHF : l'affichage des francs suisses est à faire avant activation (le site compare en euros)." },
+  { ...base, id: "ttw-offroad", name: "TTW Offroad", country: "DE", network: "awin", clickRefParam: "clickref", notes: "Awin DE, tout-terrain (motocross / enduro). Candidature envoyée le 09/12/2026." },
+  { ...base, id: "g-lab", name: "g-lab", country: "DE", network: "awin", clickRefParam: "clickref", notes: "Awin DE. Candidature envoyée le 09/12/2026." },
+  { ...base, id: "moto24", name: "moto24", country: "DE", network: "awin", clickRefParam: "clickref", notes: "Awin DE (ID annonceur 16934) : vêtements, casques, bagagerie (Held, Hepco & Becker, GIVI…). Candidature envoyée le 09/12/2026." },
+
+  // --- Webgains (inscription envoyée le 09/12/2026) ---
+  { ...base, id: "fc-moto", name: "FC-Moto", country: "DE", network: "webgains", clickRefParam: "clickref", notes: "Webgains, 3 à 8 % annoncés, programmes FR / ES / DE / IT. À demander après validation du compte." },
+  { ...base, id: "motoin", name: "Motoin", country: "DE", network: "webgains", clickRefParam: "clickref", notes: "Webgains (ou CJ), 4 à 6 % annoncés. À confirmer." },
+  { ...base, id: "alpinestars", name: "Alpinestars", country: "ES", network: "webgains", clickRefParam: "clickref", notes: "Webgains ES 8 % annoncés (boutique de marque). À confirmer." },
+
+  // --- Belboon (inscription à faire) ---
+  { ...base, id: "louis", name: "Louis", country: "DE", network: "belboon", clickRefParam: null, notes: "Belboon, 3 à 5 % annoncés. Paramètre sub-ID Belboon à confirmer." },
+  { ...base, id: "motardinn", name: "Motardinn", country: "ES", network: "belboon", clickRefParam: null, notes: "Groupe Tradeinn, 5 à 10 % annoncés. Plateforme à confirmer (Belboon d'après un annuaire)." },
+
+  // --- Sans programme trouvé : à démarcher en direct ---
+  { ...base, id: "moto-axxe", name: "Moto-Axxe", country: "FR", network: "direct", notes: "Annoncé sur Takeads (pas d'adaptateur). À démarcher en direct si besoin." },
+  { ...base, id: "le-motard-bleu", name: "Le Motard Bleu", country: "FR", network: "direct", notes: "Aucun programme trouvé. À démarcher en direct." },
+  { ...base, id: "icasque", name: "iCasque", country: "FR", network: "direct", notes: "Spécialiste casques, aucun programme trouvé. À démarcher en direct." },
+  { ...base, id: "motobuykers", name: "Motobuykers", country: "ES", network: "direct", notes: "7 % annoncés, plateforme inconnue. À confirmer." },
 ];
 
 export const ALL_MERCHANTS = [...DEMO_MERCHANTS, ...REAL_MERCHANTS];

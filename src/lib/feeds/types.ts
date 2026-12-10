@@ -1,6 +1,17 @@
-export type Network = "awin" | "kwanko" | "effiliation" | "tradedoubler" | "rakuten" | "direct";
+export type Network = "awin" | "kwanko" | "effinity" | "webgains" | "belboon" | "tradedoubler" | "rakuten" | "direct";
 
-export const NETWORKS: Network[] = ["awin", "kwanko", "effiliation", "tradedoubler", "rakuten", "direct"];
+export const NETWORKS: Network[] = ["awin", "kwanko", "effinity", "webgains", "belboon", "tradedoubler", "rakuten", "direct"];
+
+/** Marchés (pays de livraison) couverts par Ridopti. */
+export const MARKETS = ["FR", "BE", "CH", "ES", "DE", "IT"] as const;
+export type Market = (typeof MARKETS)[number];
+
+/** Frais de port d'un marchand vers un pays donné. */
+export interface ShippingRate {
+  flatCents: number | null;
+  /** Livraison offerte à partir de ce prix produit. */
+  freeThresholdCents: number | null;
+}
 
 /** Configuration d'un marchand (source : src/config/merchants.ts, surchargée par l'admin en base). */
 export interface MerchantConfig {
@@ -21,6 +32,14 @@ export interface MerchantConfig {
   shippingFlatCents?: number | null;
   /** Livraison offerte à partir de ce montant (prix produit). */
   freeShippingThresholdCents?: number | null;
+  /**
+   * Pays livrés en plus du pays du marchand. Vide / null = pays du marchand uniquement.
+   * Une offre n'est montrée dans un autre pays que si ce pays est listé ET a un tarif dans
+   * `shippingRates` : sans tarif connu, le prix total serait faux, donc on ne l'affiche pas.
+   */
+  shipsTo?: string[] | null;
+  /** Tarifs de port par pays de destination (hors pays du marchand, couvert par le flux). */
+  shippingRates?: Record<string, ShippingRate> | null;
   commissionRate?: number | null;
   /** Nom du paramètre sub-ID / clickref ajouté au lien affilié. */
   clickRefParam?: string | null;

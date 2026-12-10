@@ -2,6 +2,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { sql } from "drizzle-orm";
 import { getConfig } from "../config";
 import { getDb } from "../db";
+import type { ShippingRate } from "../feeds/types";
 import { CATALOG_TAG } from "../import/revalidate";
 import { sortSizes } from "../sizes";
 
@@ -172,6 +173,9 @@ export type ProductOffer = {
   merchantId: string;
   merchantName: string;
   merchantCountry: string;
+  /** Pays livrés en plus du pays du marchand. */
+  shipsTo: string[] | null;
+  shippingRates: Record<string, ShippingRate> | null;
   size: string | null;
   color: string | null;
   priceCents: number;
@@ -208,6 +212,7 @@ export async function getProductPage(category: string, slug: string): Promise<Pr
 
   const offerRows = await db.execute<ProductOffer>(sql`
     SELECT o.id, o.merchant_id AS "merchantId", m.name AS "merchantName", m.country AS "merchantCountry",
+           m.ships_to AS "shipsTo", m.shipping_rates AS "shippingRates",
            o.size, o.color, o.price_cents AS "priceCents", o.shipping_cents AS "shippingCents",
            o.shipping_source AS "shippingSource", o.in_stock AS "inStock", o.status,
            to_char(o.price_checked_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "priceCheckedAt"

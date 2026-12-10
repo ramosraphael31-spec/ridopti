@@ -1,13 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
+import { MARKETS, type Market } from "@/lib/feeds/types";
+import { DEFAULT_MARKET, MARKET_LABELS, readStoredMarket, storeMarket, subscribeMarket } from "@/lib/market";
 import { formatPrice } from "@/lib/money";
-import { rankOffers, type RankedOffer } from "@/lib/pricing/engine";
+import { offersForMarket, rankOffers, type RankedOffer } from "@/lib/pricing/engine";
 import type { ProductOffer } from "@/lib/queries/catalog";
 import { OfferLink } from "./offer-link";
 import { TimeAgo } from "./time-ago";
 
-const FLAGS: Record<string, string> = { FR: "🇫🇷", ES: "🇪🇸", DE: "🇩🇪", IT: "🇮🇹", BE: "🇧🇪" };
+const FLAGS: Record<string, string> = Object.fromEntries(MARKETS.map((m) => [m, MARKET_LABELS[m].flag]));
 
 interface Props {
   offers: ProductOffer[];
@@ -21,9 +23,12 @@ interface Props {
  * Tableau des offres : meilleur prix en tête (visible en < 1 s), sélecteur de taille,
  * puis les autres marchands. Une ligne par marchand = sa meilleure offre pour la taille choisie.
  */
-export function OfferExplorer({ offers, sizes, generatedAt, staleHours, productName }: Props) {
+export function OfferExplorer({ offers: allOffers, sizes, generatedAt, staleHours, productName }: Props) {
   const [size, setSize] = useState<string | null>(null);
+  const market = useSyncExternalStore(subscribeMarket, readStoredMarket, () => DEFAULT_MARKET);
   const now = useMemo(() => new Date(generatedAt), [generatedAt]);
+  // Seules les offres livrables dans le pays choisi, avec le port vers ce pays.
+  const offers = useMemo(() => offersForMarket(allOffers, market), [allOffers, market]);
 
   // Meilleur prix éligible par taille (pour les puces).
   const bestBySize = useMemo(() => {
@@ -53,6 +58,8 @@ export function OfferExplorer({ offers, sizes, generatedAt, staleHours, productN
 
   return (
     <section aria-label="Offres" className="space-y-4">
+      <MarketPicker market={market} />
+
       {/* Meilleur prix */}
       {best ? (
         <div className="rounded-2xl border-2 border-best bg-asphalt-900 p-4">
@@ -61,7 +68,7 @@ export function OfferExplorer({ offers, sizes, generatedAt, staleHours, productN
             <div>
               <p className="font-display text-5xl font-extrabold leading-none text-best-text tabular">{formatPrice(best.totalCents)}</p>
               <p className="mt-1 text-sm text-asphalt-300">
-                livré chez <strong className="text-asphalt-100">{best.offer.merchantName}</strong> {FLAGS[best.offer.merchantCountry] ?? ""} ·{" "}
+                livré {MARKET_LABELS[market].in} par <strong className="text-asphalt-100">{best.offer.merchantName}</strong> {FLAGS[best.offer.merchantCountry] ?? ""} ·{" "}
                 {best.offer.shippingCents === 0 ? "port offert" : `dont ${formatPrice(best.offer.shippingCents)} de port`}
               </p>
               <p className="mt-0.5 text-xs text-asphalt-400">
@@ -80,7 +87,9 @@ export function OfferExplorer({ offers, sizes, generatedAt, staleHours, productN
         </div>
       ) : (
         <div className="rounded-2xl border border-asphalt-700 bg-asphalt-900 p-4 text-asphalt-300">
-          Aucune offre vérifiée en stock{size ? ` en taille ${size}` : ""} pour le moment.
+          {offers.length === 0 && allOffers.length > 0
+            ? `Aucun de nos marchands ne livre ce produit ${MARKET_LABELS[market].in} pour le moment.`
+            : `Aucune offre vérifiée en stock${size ? ` en taille ${size}` : ""} pour le moment.`}
         </div>
       )}
 
@@ -113,6 +122,26 @@ export function OfferExplorer({ offers, sizes, generatedAt, staleHours, productN
         </ol>
       )}
     </section>
+  );
+}
+
+function MarketPicker({ market }: { market: Market }) {
+  return (
+    <label className="flex flex-wrap items-center gap-2 text-sm text-asphalt-300">
+      Livraison
+      <select
+        value={market}
+        onChange={(e) => storeMarket(e.target.value as Market)}
+        className="rounded-lg border border-asphalt-700 bg-asphalt-900 px-2 py-1 font-semibold text-asphalt-100"
+      >
+        {MARKETS.map((m) => (
+          <option key={m} value={m}>
+            {MARKET_LABELS[m].flag} {MARKET_LABELS[m].name}
+          </option>
+        ))}
+      </select>
+      <span className="text-xs text-asphalt-400">prix total port compris vers ce pays</span>
+    </label>
   );
 }
 

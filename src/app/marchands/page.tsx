@@ -98,7 +98,7 @@ export default function MerchantsPage() {
           <h2 className="font-display text-3xl font-extrabold uppercase text-asphalt-100">Comment ça marche</h2>
           <ol className="space-y-4">
             {[
-              ["Vous validez notre candidature", "sur votre programme d'affiliation (Awin, Kwanko, Effiliation, Tradedoubler, Rakuten Advertising) ou en direct."],
+              ["Vous validez notre candidature", "sur votre programme d'affiliation (Awin, Kwanko, Effinity, Webgains, Belboon, Tradedoubler, Rakuten Advertising) ou en direct."],
               ["Nous importons votre flux", "et contrôlons le rattachement des produits, les prix et les frais de port avant toute mise en ligne."],
               ["Vos offres apparaissent", "sur les fiches produits, classées par prix total livré, avec l'heure de dernière vérification."],
               ["Les ventes sont suivies", "par votre plateforme, chaque clic portant un identifiant unique pour le rapprochement."],

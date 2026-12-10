@@ -33,10 +33,19 @@ export interface CsvAdapterOptions {
   secrets?: string[];
 }
 
+/**
+ * Premier champ non vide parmi `keys`. Les en-têtes sont comparés sans tenir compte de la casse :
+ * selon le programme, une même plateforme écrit `Product_Title`, `product_title` ou `PRODUCT_TITLE`.
+ */
 export function pick(raw: RawOffer, keys: string[] | undefined): string | null {
   if (!keys) return null;
+  let lower: Map<string, string | undefined> | null = null;
   for (const k of keys) {
-    const v = raw[k];
+    let v = raw[k];
+    if (v === undefined) {
+      lower ??= new Map(Object.entries(raw).map(([key, val]) => [key.toLowerCase(), val]));
+      v = lower.get(k.toLowerCase());
+    }
     if (v !== undefined && v !== null && String(v).trim() !== "") return String(v).trim();
   }
   return null;
@@ -73,7 +82,7 @@ export function createCsvAdapter(opts: CsvAdapterOptions): FeedAdapter {
         source = readCsvFile(file, { delimiter: opts.delimiter });
       }
       // Les plateformes ne filtrant pas côté serveur, le filtrage par SKU se fait au fil du stream.
-      yield* filterSkus(source, m.sku[0], fetchOpts.skus);
+      yield* filterSkus(source, (row) => pick(row, m.sku), fetchOpts.skus);
     },
 
     normalize(raw: RawOffer, merchant: MerchantConfig, fetchedAt: Date): NormalizedOffer {

@@ -10,27 +10,50 @@ Mettre ce fichier à jour à chaque étape.
 
 | Plateforme | Adaptateur | Flux produits | API transactions (commissions) | Sub-ID | Statut |
 |---|---|---|---|---|---|
-| Awin | `awin` (`src/lib/feeds/adapters/index.ts`) | Create-a-Feed, CSV gzip, URL contenant `AWIN_FEED_API_KEY` | `GET /publishers/{id}/transactions` (token `AWIN_API_TOKEN`), mocké | `clickref` | à faire |
-| Kwanko | `kwanko` | CSV `;` (en-têtes à confirmer) | API stats éditeur, mockée | `subid` (à confirmer) | à faire |
-| Effiliation | `effiliation` (préréglage) | CSV `\|` (à confirmer) | API éditeur, mockée | à confirmer | à faire |
+| Awin | `awin` (`src/lib/feeds/adapters/index.ts`) | Create-a-Feed, CSV gzip, URL contenant `AWIN_FEED_API_KEY` | `GET /publishers/{id}/transactions` (token `AWIN_API_TOKEN`), mocké | `clickref` | **validé** (éditeur 3183134, 09/12/2026) |
+| Kwanko / NetAffiliation | `kwanko` | CSV `;` (en-têtes à confirmer) | API stats éditeur, mockée | `subid` (à confirmer) | candidature envoyée (09/12/2026) |
+| Effinity (ex-Effiliation) | `effinity` (préréglage) | CSV `\|` (à confirmer), clé `EFFINITY_API_KEY` | API éditeur, mockée | `effi_id` (à confirmer) | candidature envoyée (09/12/2026) |
+| Webgains | `webgains` (préréglage) | CSV `,`, lien affilié `deeplink`, clé `WEBGAINS_API_KEY` | à faire | `clickref` | candidature envoyée (09/12/2026) |
+| Belboon | `belboon` (préréglage) | CSV `;`, lien affilié `DeepLink_URL`, clé `BELBOON_API_KEY` | à faire | à confirmer | à faire |
 | Tradedoubler | `tradedoubler` (préréglage) | Products API / flux CSV | Reports API, mockée | `epi` (à confirmer) | à faire |
 | Rakuten Advertising | `rakuten` (préréglage) | Flux FTP/HTTP (CSV/XML) | Events API, mockée | `u1` (à confirmer) | à faire |
 | Direct (programme propre au marchand) | `direct` (préréglage) | CSV fourni par le marchand | Relevé manuel | selon marchand | à faire |
 
 ## Marchands
 
-Tous **désactivés par défaut** dans `src/config/merchants.ts` (`enabled: false`).
+Tous **désactivés par défaut** dans `src/config/merchants.ts` (`enabled: false`). Le détail (conditions lues,
+commission annoncée) est dans le champ `notes` de chaque marchand.
 
-| Marchand | Pays | Plateforme supposée | Commission annoncée | Comparateurs autorisés ? | Visuels autorisés ? | Statut |
-|---|---|---|---|---|---|---|
-| Motoblouz | FR | Kwanko | jusqu'à 11 % | à vérifier | à vérifier | à faire |
-| Le Motard Bleu | FR | Awin | à vérifier | à vérifier | à vérifier | à faire |
-| Dafy Moto | FR | à confirmer | à vérifier | à vérifier | à vérifier | à faire |
-| iCasque | FR | à confirmer | à vérifier | à vérifier | à vérifier | à faire |
-| Motobuykers | ES | à confirmer | 7 % | à vérifier | à vérifier | à faire |
-| Motardinn (Tradeinn) | ES | à confirmer | à vérifier | à vérifier | à vérifier | à faire |
-| FC-Moto | DE | à confirmer | à vérifier | à vérifier | à vérifier | à faire |
-| Louis | DE | à confirmer | à vérifier | à vérifier | à vérifier | à faire |
+| Marchand | Pays | Plateforme | Comparateurs autorisés ? | Statut |
+|---|---|---|---|---|
+| Polo Motorrad | DE | Awin | oui (CG lues) | candidature envoyée |
+| Polo Motorrad | CH | Awin | à vérifier | candidature envoyée — prix en CHF |
+| TTW Offroad | DE | Awin | à vérifier | candidature envoyée |
+| g-lab | DE | Awin | à vérifier | candidature envoyée |
+| moto24 | DE | Awin | à vérifier | candidature envoyée |
+| Motoblouz | FR | Kwanko / NetAffiliation | à vérifier | à demander après validation du compte |
+| Maxxess | FR | Effinity | à vérifier | à demander après validation du compte |
+| Speedway | FR | Effinity | à vérifier | à demander après validation du compte |
+| FC-Moto | DE (+ FR, ES, IT) | Webgains | à vérifier | à demander après validation du compte |
+| Motoin | DE | Webgains (à confirmer) | à vérifier | à faire |
+| Alpinestars | ES | Webgains (à confirmer) | à vérifier | à faire |
+| Louis | DE | Belboon | à vérifier | à faire |
+| Motardinn | ES | Belboon (à confirmer) | à vérifier | à faire |
+| Dafy Moto | FR | Effinity (programme fermé) | — | à démarcher en direct |
+| Moto-Axxe | FR | Takeads (pas d'adaptateur) | — | en attente |
+| Le Motard Bleu, iCasque | FR | aucun programme trouvé | — | à démarcher en direct |
+| Motobuykers | ES | inconnue | — | à confirmer |
+
+Introuvables sur Awin malgré les annuaires (09/12/2026) : Motoport, MotoAbbigliamento.
+
+## Pays de livraison
+
+Une offre n'est montrée dans le pays du visiteur (sélecteur « Livraison » sur la fiche produit) que si :
+- c'est le pays du marchand (port lu dans le flux) ;
+- ou le pays figure dans les zones de livraison du marchand (admin → Marchands, une ligne
+  « BE 9,90 100 » par pays : port, offert dès). Sans tarif connu, l'offre est masquée : le port
+  d'un flux vaut pour le pays du marchand, le réutiliser ailleurs fausserait le prix total.
+- Suisse depuis l'UE : n'ajouter « CH » que si le marchand livre droits et TVA suisse inclus.
 
 Marchands de démo (fictifs, fixtures) : `motopiste-fr` (Kwanko), `rutamoto-es` (Awin), `kurvenwerk-de` (Awin).
 À désactiver en production.

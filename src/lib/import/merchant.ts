@@ -16,6 +16,8 @@ export function toMerchantConfig(m: Merchant): MerchantConfig {
     currency: m.currency,
     shippingFlatCents: m.shippingFlatCents,
     freeShippingThresholdCents: m.freeShippingThresholdCents,
+    shipsTo: m.shipsTo,
+    shippingRates: m.shippingRates,
     commissionRate: m.commissionRate,
     clickRefParam: m.clickRefParam,
     comparatorAllowed: m.comparatorAllowed,

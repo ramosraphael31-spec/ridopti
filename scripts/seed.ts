@@ -34,6 +34,8 @@ for (const m of ALL_MERCHANTS) {
       currency: m.currency,
       shippingFlatCents: m.shippingFlatCents ?? null,
       freeShippingThresholdCents: m.freeShippingThresholdCents ?? null,
+      shipsTo: m.shipsTo ?? null,
+      shippingRates: m.shippingRates ?? null,
       commissionRate: m.commissionRate ?? null,
       clickRefParam: m.clickRefParam ?? null,
       comparatorAllowed: m.comparatorAllowed ?? null,

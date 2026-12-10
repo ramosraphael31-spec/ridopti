@@ -59,11 +59,15 @@ export function fixturePath(network: string, merchantId: string, variant?: strin
 }
 
 /** Filtre un flux sur une liste de SKUs (palier horaire sur fixtures / API qui ne filtre pas). */
-export async function* filterSkus(source: AsyncIterable<RawOffer>, skuField: string, skus?: string[]): AsyncIterable<RawOffer> {
+export async function* filterSkus(
+  source: AsyncIterable<RawOffer>,
+  skuOf: (row: RawOffer) => string | null,
+  skus?: string[],
+): AsyncIterable<RawOffer> {
   if (!skus) {
     yield* source;
     return;
   }
   const wanted = new Set(skus);
-  for await (const row of source) if (wanted.has(row[skuField] ?? "")) yield row;
+  for await (const row of source) if (wanted.has(skuOf(row) ?? "")) yield row;
 }

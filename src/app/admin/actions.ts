@@ -9,6 +9,7 @@ import { getConfig } from "@/lib/config";
 import { getDb } from "@/lib/db";
 import { feedRuns, matchCandidates, merchants, offers, priceHistory, products, variants } from "@/lib/db/schema";
 import { CATALOG_TAG } from "@/lib/import/revalidate";
+import { parseShippingZones } from "@/lib/market";
 import { executeRun } from "@/lib/import/queue";
 import { normalizeSize } from "@/lib/matching/normalize";
 
@@ -190,7 +191,14 @@ export async function updateMerchant(form: FormData) {
   const id = String(form.get("id"));
   const rate = String(form.get("commissionRate") ?? "").trim().replace(",", ".");
   const comparator = String(form.get("comparatorAllowed") ?? "");
-  await getDb()
+  const db = getDb();
+  const [current] = await db.select({ country: merchants.country }).from(merchants).where(eq(merchants.id, id));
+  if (!current) throw new Error(`Marchand inconnu : ${id}`);
+  const zones = parseShippingZones(String(form.get("shippingZones") ?? ""), current.country);
+  if (!zones) {
+    throw new Error("Livraison vers d'autres pays : une ligne par pays, au format « BE 9,90 100 » (pays, port, offert dès). Pays possibles : FR, BE, CH, ES, DE, IT, hors pays du marchand.");
+  }
+  await db
     .update(merchants)
     .set({
       enabled: form.get("enabled") === "on",
@@ -198,6 +206,8 @@ export async function updateMerchant(form: FormData) {
       hotRefreshMinutes: toInt(form.get("hotRefreshMinutes"), 60, 15),
       shippingFlatCents: toCents(form.get("shippingFlat")),
       freeShippingThresholdCents: toCents(form.get("freeShippingThreshold")),
+      shipsTo: zones.shipsTo,
+      shippingRates: zones.shippingRates,
       commissionRate: rate ? Number(rate) / 100 : null,
       clickRefParam: String(form.get("clickRefParam") ?? "").trim() || null,
       networkMerchantId: String(form.get("networkMerchantId") ?? "").trim() || null,

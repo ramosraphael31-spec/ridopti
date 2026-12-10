@@ -12,13 +12,14 @@ Tout ce qui bloquait a été **mocké** pour que le MVP tourne de bout en bout. 
 - [ ] **Compte admin Supabase** : créer l'utilisateur et définir `ADMIN_EMAIL`.
 - [ ] ⚠️ **RAPPEL : passer Vercel en plan Pro (≈ 20 $/mois) AVANT d'activer `SITE_MODE=live`.** Hobby suffit pour la vitrine (aucun revenu), mais il interdit l'usage commercial : dès qu'un lien d'affiliation peut rapporter, il faut le Pro.
 - [x] **Vitrine « bientôt disponible »** (`SITE_MODE=prelaunch`, par défaut) : 5 guides d'achat, méthode, espace marchands, contact, pages légales. Les marchands de démo ne sont jamais exposés dans ce mode.
-- [ ] Après mise en ligne : candidatures Awin et Kwanko, puis Motoblouz et Le Motard Bleu.
 - [ ] **Plus de guides** (objectif 10) : pantalons, intercoms, tailles, équipement pluie, passager…
 
 ## Plateformes d'affiliation (clés API)
 
-- [ ] Inscriptions éditeur : Awin, Kwanko, Effiliation, Tradedoubler, Rakuten. Renseigner les clés dans `.env` / Vercel / worker.
-- [ ] **Formats de flux non confirmés** pour Kwanko, Effiliation, Tradedoubler et Rakuten : les mappings sont des préréglages à corriger sur le premier vrai flux (voir `docs/ajouter-un-marchand.md` § 4).
+- [x] Awin : compte éditeur actif (3183134). Candidatures envoyées : Polo Motorrad DE et CH, TTW Offroad, g-lab, moto24.
+- [ ] Kwanko / NetAffiliation, Effinity, Webgains : inscriptions envoyées le 09/12/2026, en attente. Belboon : à faire.
+- [ ] Clés des flux à mettre dans Vercel / worker dès qu'un marchand accepte (`AWIN_FEED_API_KEY`, `EFFINITY_API_KEY`, `WEBGAINS_API_KEY`, `BELBOON_API_KEY`, `KWANKO_API_TOKEN`).
+- [ ] **Formats de flux non confirmés** pour Kwanko, Effinity, Webgains, Belboon, Tradedoubler et Rakuten : les mappings sont des préréglages (en-têtes lus sans tenir compte de la casse) à corriger sur le premier vrai flux (voir `docs/ajouter-un-marchand.md` § 4).
 - [ ] **Nom du paramètre sub-ID** par plateforme : `clickref` (Awin) est sûr ; les autres sont à confirmer.
 - [ ] **API transactions réelles** : `src/lib/commissions/adapters.ts` lit des fixtures. Brancher l'API Awin (`/publishers/{id}/transactions`) en premier, puis les autres.
 - [ ] **Flux partiels** : aucune plateforme connue ne permet de télécharger une liste de SKUs. Le palier horaire refiltre donc le flux complet. Si une plateforme propose une API produit unitaire, passer son `supportsPartial` à `true`.
@@ -26,12 +27,16 @@ Tout ce qui bloquait a été **mocké** pour que le MVP tourne de bout en bout. 
 ## Marchands
 
 - [ ] Pour chaque marchand de `docs/connecteurs.md` : comparateurs autorisés ? visuels autorisés ? frais de port ? Rien n'est activé tant que ce n'est pas vérifié.
+- [ ] **Pays livrés** : pour chaque marchand accepté, relever sur sa page livraison les pays livrés et le port, et les saisir dans l'admin (zones de livraison). Sans ça, il n'apparaît que dans son pays. Premier cas : Polo Motorrad DE vers la France.
+- [ ] **Polo Motorrad CH (prix en CHF)** : afficher les prix en francs suisses pour les visiteurs suisses avant de l'activer. Aujourd'hui une offre CHF serait rejetée si le marchand est configuré en EUR, et mal comparée sinon.
 - [ ] **Droits d'usage des images** : n'afficher que les visuels fournis dans les flux des programmes qui l'autorisent. Pas de hotlink vers d'autres sources.
 
 ## Produit / technique
 
 - [ ] **Outil d'analytics** : Plausible ou Umami (sans cookie) recommandés. Aujourd'hui le script n'est chargé qu'après « Accepter ». L'exemption de consentement n'est pas automatique pour un outil sans cookie : elle dépend des critères CNIL (finalité strictement limitée à la mesure d'audience, données anonymes, pas de recoupement ni de transfert). Si l'outil choisi les remplit, on pourra le charger sans attendre le consentement.
 - [ ] **Vérification au clic** (`CLICK_REFRESH_ENABLED`) : désactivée par défaut. Elle ne sert que si une plateforme offre une API produit unitaire. Sinon elle remet le marchand en file prioritaire.
-- [ ] **Espagne / Allemagne** : les pages sont en français. Il faudra des routes localisées (`/es`, `/de`), des catégories traduites et un filtrage des offres par pays de livraison.
+- [x] **Filtrage des offres par pays de livraison** sur la fiche produit (sélecteur « Livraison », port recalculé pour le pays, choix mémorisé dans le navigateur).
+- [ ] Les **listes de produits et prix « à partir de »** comptent encore toutes les offres, quel que soit le pays : à aligner sur le pays choisi.
+- [ ] **Espagne / Allemagne / Italie** : les pages sont en français. Il faudra des routes localisées (`/es`, `/de`, `/it`) et des catégories traduites.
 - [ ] **Taux de change** : seules les offres en EUR sont acceptées. Les autres devises sont rejetées.
 - [ ] Recherche : `ILIKE` suffit pour quelques milliers de produits. Au-delà, passer à `pg_trgm` ou à la recherche plein texte Postgres.

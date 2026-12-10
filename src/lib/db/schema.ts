@@ -13,6 +13,7 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
+import type { ShippingRate } from "../feeds/types";
 
 /**
  * Conventions :
@@ -30,7 +31,7 @@ export const merchants = pgTable("merchants", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
   country: text("country").notNull(), // FR | ES | DE …
-  network: text("network").notNull(), // awin | kwanko | effiliation | tradedoubler | rakuten | direct
+  network: text("network").notNull(), // awin | kwanko | effinity | webgains | belboon | tradedoubler | rakuten | direct
   networkMerchantId: text("network_merchant_id"),
   feedUrl: text("feed_url"),
   fixturePath: text("fixture_path"),
@@ -40,6 +41,10 @@ export const merchants = pgTable("merchants", {
   currency: text("currency").notNull().default("EUR"),
   shippingFlatCents: integer("shipping_flat_cents"),
   freeShippingThresholdCents: integer("free_shipping_threshold_cents"),
+  /** Pays livrés en plus du pays du marchand (voir MerchantConfig.shipsTo). */
+  shipsTo: text("ships_to").array(),
+  /** { "FR": { flatCents, freeThresholdCents }, … } */
+  shippingRates: jsonb("shipping_rates").$type<Record<string, ShippingRate>>(),
   commissionRate: real("commission_rate"),
   clickRefParam: text("click_ref_param"),
   comparatorAllowed: boolean("comparator_allowed"),

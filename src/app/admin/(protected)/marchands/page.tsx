@@ -1,5 +1,6 @@
 import { btnPrimary, Card } from "@/components/admin-ui";
 import { requireAdmin } from "@/lib/auth/admin";
+import { formatShippingZones } from "@/lib/market";
 import { getMerchants } from "@/lib/queries/admin";
 import { updateMerchant } from "../../actions";
 
@@ -35,6 +36,11 @@ export default async function AdminMerchants() {
                 <option value="no">Non</option>
               </select>
             </Field>
+            <div className="col-span-2 sm:col-span-4">
+              <Field label={`Livraison vers d'autres pays que ${m.country} : une ligne par pays « BE 9,90 100 » (port, offert dès). Vide = ${m.country} seulement.`}>
+                <textarea name="shippingZones" defaultValue={formatShippingZones(m.shippingRates)} rows={2} placeholder={"BE 9,90 100\nES 12,90"} className={input} />
+              </Field>
+            </div>
             <div className="col-span-2 sm:col-span-4">
               <Field label="URL du flux (clés en {PLACEHOLDER}, jamais en clair)"><input name="feedUrl" defaultValue={m.feedUrl ?? ""} className={input} /></Field>
             </div>

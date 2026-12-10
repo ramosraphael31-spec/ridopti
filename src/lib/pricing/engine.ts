@@ -1,4 +1,4 @@
-import type { MerchantConfig, NormalizedOffer } from "../feeds/types";
+import type { MerchantConfig, NormalizedOffer, ShippingRate } from "../feeds/types";
 
 // ---------------------------------------------------------------------------
 // 1. Validation (rejet pur et simple)
@@ -88,6 +88,51 @@ export function resolveShipping(
 
 export function totalCents(o: { priceCents: number; shippingCents: number }) {
   return o.priceCents + o.shippingCents;
+}
+
+// ---------------------------------------------------------------------------
+// 3 bis. Pays de livraison (marché du visiteur)
+// ---------------------------------------------------------------------------
+
+export interface MarketMerchant {
+  merchantCountry: string;
+  shipsTo?: string[] | null;
+  shippingRates?: Record<string, ShippingRate> | null;
+}
+
+/**
+ * Frais de port d'une offre pour un visiteur d'un pays donné, ou null si l'offre ne doit pas
+ * être montrée dans ce pays.
+ *
+ * - Pays du marchand : port du flux (ou table du marchand), déjà stocké sur l'offre.
+ * - Autre pays : seulement si le marchand y livre (`shipsTo`) ET qu'on connaît le tarif
+ *   (`shippingRates`). Le port d'un flux vaut pour le pays du marchand : le réutiliser ailleurs
+ *   fausserait le prix total, donc sans tarif connu l'offre est masquée.
+ * - Suisse depuis l'UE : TVA suisse et frais de dédouanement en plus. Ne configurer un tarif
+ *   « CH » pour un marchand UE que s'il les inclut (livraison DDP), sinon le total serait faux.
+ */
+export function shippingForMarket(
+  offer: { priceCents: number; shippingCents: number },
+  merchant: MarketMerchant,
+  market: string,
+): number | null {
+  if (market === merchant.merchantCountry) return offer.shippingCents;
+  if (!merchant.shipsTo?.includes(market)) return null;
+  const rate = merchant.shippingRates?.[market];
+  if (!rate) return null;
+  if (rate.freeThresholdCents != null && offer.priceCents >= rate.freeThresholdCents) return 0;
+  if (rate.flatCents == null) return null;
+  return rate.flatCents;
+}
+
+/** Offres visibles dans un pays, avec le port recalculé pour ce pays. */
+export function offersForMarket<T extends { priceCents: number; shippingCents: number } & MarketMerchant>(offers: T[], market: string): T[] {
+  const out: T[] = [];
+  for (const o of offers) {
+    const shippingCents = shippingForMarket(o, o, market);
+    if (shippingCents !== null) out.push({ ...o, shippingCents });
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------------------

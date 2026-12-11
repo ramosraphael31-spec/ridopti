@@ -5,6 +5,10 @@
  * Ne pas utiliser l'orange pour la décoration : il doit rester le signal "c'est ici le moins cher".
  */
 @theme {
+  /* Animations (les @keyframes sont plus bas). */
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-float: float 5s ease-in-out infinite alternate;
+  --animate-float-slow: float 8s ease-in-out infinite alternate;
   /* Thème clair. Les noms « asphalt » sont gardés (950 = fond, 100 = texte principal). */
   --color-asphalt-950: #f6f5f2;
   --color-asphalt-900: #ffffff;

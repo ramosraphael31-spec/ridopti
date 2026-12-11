@@ -140,7 +140,7 @@ function Marquee() {
     <section aria-label="Catégories couvertes" className="relative mt-24 overflow-hidden py-4 sm:mt-32">
       <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-asphalt-950 to-transparent" />
       <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-asphalt-950 to-transparent" />
-      <div className="animate-marquee flex w-max gap-10">
+      <div className="animate-marquee flex w-max gap-10 will-change-transform">
         {[0, 1].map((k) => (
           <ul key={k} className="flex shrink-0 items-center gap-10" aria-hidden={k === 1}>
             {row.map((c) => (

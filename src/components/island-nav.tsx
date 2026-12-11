@@ -24,7 +24,7 @@ export function IslandNav({ links }: { links: NavLink[] }) {
       <div className="fixed inset-x-0 top-3 z-40 flex justify-center px-3 sm:top-5">
         <nav
           aria-label="Navigation principale"
-          className="flex w-full max-w-5xl items-center gap-2 rounded-full bg-white/75 py-1.5 pl-4 pr-1.5 shadow-soft ring-1 ring-black/[0.06] backdrop-blur-xl"
+          className="flex w-full max-w-5xl items-center gap-2 rounded-full bg-white/95 py-1.5 pl-4 pr-1.5 shadow-soft ring-1 ring-black/[0.06] md:bg-white/75 md:backdrop-blur-xl"
         >
           <Link href="/" className="flex items-center gap-2" aria-label="Ridopti, accueil" onClick={() => setOpen(false)}>
             <LogoMark className="h-7 w-7" />
@@ -70,7 +70,7 @@ export function IslandNav({ links }: { links: NavLink[] }) {
 
       <div
         id="menu-mobile"
-        className={`fixed inset-0 z-30 bg-asphalt-950/85 backdrop-blur-3xl transition-opacity duration-700 ease-spring md:hidden ${
+        className={`fixed inset-0 z-30 bg-asphalt-950/95 transition-opacity duration-500 ease-spring md:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         aria-hidden={!open}
@@ -82,9 +82,9 @@ export function IslandNav({ links }: { links: NavLink[] }) {
                 href={l.href}
                 tabIndex={open ? 0 : -1}
                 onClick={() => setOpen(false)}
-                style={{ transitionDelay: open ? `${100 + i * 60}ms` : "0ms" }}
-                className={`block py-2 font-display text-5xl font-extrabold uppercase leading-none text-asphalt-100 transition-all duration-700 ease-spring ${
-                  open ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0"
+                style={{ transitionDelay: open ? `${60 + i * 40}ms` : "0ms" }}
+                className={`block py-2 font-display text-5xl font-extrabold uppercase leading-none text-asphalt-100 transition-[opacity,transform] duration-500 ease-spring ${
+                  open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
                 }`}
               >
                 {l.label}
@@ -92,8 +92,8 @@ export function IslandNav({ links }: { links: NavLink[] }) {
             </li>
           ))}
           <li
-            style={{ transitionDelay: open ? "450ms" : "0ms" }}
-            className={`pt-8 text-sm text-asphalt-400 transition-all duration-700 ease-spring ${open ? "opacity-100" : "opacity-0"}`}
+            style={{ transitionDelay: open ? "300ms" : "0ms" }}
+            className={`pt-8 text-sm text-asphalt-400 transition-opacity duration-500 ease-spring ${open ? "opacity-100" : "opacity-0"}`}
           >
             Comparateur bientôt disponible · France, Belgique, Suisse, Espagne, Allemagne, Italie
           </li>

@@ -68,18 +68,25 @@ body {
   to { transform: translate3d(0, -12px, 0); }
 }
 
-/* Apparition au scroll (voir components/reveal.tsx) */
-.reveal {
-  opacity: 0;
-  transform: translate3d(0, 2.5rem, 0);
-  filter: blur(6px);
-  transition: opacity 900ms var(--ease-spring), transform 900ms var(--ease-spring), filter 900ms var(--ease-spring);
-  transition-delay: var(--reveal-delay, 0ms);
+/*
+ * Apparition au scroll (voir components/reveal.tsx), ordinateur seulement.
+ * Pas de filtre flou : trop coûteux, il saccade et clignote sur mobile.
+ * Le contenu n'est masqué qu'une fois le JS prêt (html.js-reveal) : jamais de bloc vide au chargement.
+ */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .js-reveal .reveal:not(.is-visible) {
+    opacity: 0;
+    transform: translate3d(0, 1.25rem, 0);
+  }
+  .js-reveal .reveal {
+    transition: opacity 700ms var(--ease-spring), transform 700ms var(--ease-spring);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-  filter: none;
+
+/* Téléphone : pas d'animation continue (maquettes flottantes) ; le défilement reste fluide. */
+@media (max-width: 767px) {
+  .animate-float, .animate-float-slow { animation: none; }
 }
 
 /* Fond quadrillé très léger du hero */
@@ -92,6 +99,5 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; filter: none; transition: none; }
   .animate-float, .animate-float-slow, .animate-marquee { animation: none; }
 }

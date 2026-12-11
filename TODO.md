@@ -25,7 +25,9 @@ Tout ce qui bloquait a été **mocké** pour que le MVP tourne de bout en bout. 
 ## Plateformes d'affiliation (clés API)
 
 - [x] Awin : compte éditeur actif (3183134). Candidatures envoyées : Polo Motorrad DE et CH, TTW Offroad, g-lab, moto24.
-- [ ] Kwanko / NetAffiliation, Effinity, Webgains : inscriptions envoyées le 09/12/2026, en attente. Belboon : à faire.
+- [x] Kwanko : compte éditeur validé le 11/12/2026. À faire : postuler à Motoblouz.
+- [x] Effinity : compte éditeur validé le 11/12/2026 (finaliser l'inscription). À faire : postuler à Maxxess, Speedway, Dafy Moto.
+- [ ] Webgains : inscription envoyée le 09/12/2026, en attente. Belboon : à faire.
 - [ ] Clés des flux à mettre dans Vercel / worker dès qu'un marchand accepte (`AWIN_FEED_API_KEY`, `EFFINITY_API_KEY`, `WEBGAINS_API_KEY`, `BELBOON_API_KEY`, `KWANKO_API_TOKEN`).
 - [ ] **Formats de flux non confirmés** pour Kwanko, Effinity, Webgains, Belboon, Tradedoubler et Rakuten : les mappings sont des préréglages (en-têtes lus sans tenir compte de la casse) à corriger sur le premier vrai flux (voir `docs/ajouter-un-marchand.md` § 4).
 - [ ] **Nom du paramètre sub-ID** par plateforme : `clickref` (Awin) est sûr ; les autres sont à confirmer.

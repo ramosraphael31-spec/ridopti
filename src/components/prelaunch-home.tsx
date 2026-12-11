@@ -1,13 +1,14 @@
 import type { ReactNode } from "react";
 import { GUIDES } from "@/content/guides";
 import { CATEGORIES } from "@/lib/categories";
+import { WaitlistForm } from "./email-forms";
 import { GuideCard } from "./guide-card";
 import { BrowserFrame, BrowserListingScreen, FloatingChip, icons, PhoneFrame, PhoneProductScreen, Sparkline } from "./mockups";
 import { Reveal } from "./reveal";
 import { Bezel, Eyebrow, PillButton } from "./ui";
 
 /** Accueil en mode « bientôt disponible ». Les mockups utilisent des produits et marchands fictifs. */
-export function PrelaunchHome() {
+export function PrelaunchHome({ waitlist = false }: { waitlist?: boolean }) {
   return (
     <div className="overflow-x-clip">
       <Hero />
@@ -16,7 +17,7 @@ export function PrelaunchHome() {
       <Bento />
       <MerchantsSection />
       <Guides />
-      <FinalCta />
+      <FinalCta waitlist={waitlist} />
     </div>
   );
 }
@@ -367,7 +368,7 @@ function Guides() {
 
 /* ----------------------------------------------------------- CTA final */
 
-function FinalCta() {
+function FinalCta({ waitlist }: { waitlist: boolean }) {
   return (
     <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6">
       <Reveal>
@@ -379,8 +380,11 @@ function FinalCta() {
               <span className="block text-best-display">sans détour.</span>
             </h2>
             <p className="mx-auto max-w-xl text-lg text-asphalt-300">
-              Le comparateur ouvre bientôt. En attendant, nos guides t&apos;aident à choisir un équipement qui protège vraiment.
+              {waitlist
+                ? "Le comparateur ouvre bientôt. Laisse ton email pour être prévenu du lancement, et lis nos guides en attendant."
+                : "Le comparateur ouvre bientôt. En attendant, nos guides t'aident à choisir un équipement qui protège vraiment."}
             </p>
+            {waitlist && <WaitlistForm />}
             <div className="flex flex-wrap justify-center gap-3">
               <PillButton href="/guides">Lire les guides</PillButton>
               <PillButton href="/a-propos" variant="ghost">

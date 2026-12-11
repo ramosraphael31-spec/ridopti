@@ -14,6 +14,14 @@ Tout ce qui bloquait a été **mocké** pour que le MVP tourne de bout en bout. 
 - [x] **Vitrine « bientôt disponible »** (`SITE_MODE=prelaunch`, par défaut) : 5 guides d'achat, méthode, espace marchands, contact, pages légales. Les marchands de démo ne sont jamais exposés dans ce mode.
 - [ ] **Plus de guides** (objectif 10) : pantalons, intercoms, tailles, équipement pluie, passager…
 
+## Alertes prix et liste d'attente (code prêt, à activer)
+
+- [ ] **Supabase** : créer le projet (région UE) et appliquer les migrations (`npm run db:migrate`). Le formulaire de liste d'attente n'apparaît sur la vitrine que si `DATABASE_URL` est défini sur Vercel.
+- [ ] **Resend** (envoi des emails) : créer un compte, ajouter le domaine `ridopti.fr`, puis copier dans la zone DNS OVH les enregistrements SPF / DKIM qu'il donne. Vérifier le domaine avant tout envoi.
+- [ ] **Variables Vercel + worker** (à saisir toi-même, jamais dans le chat) : `RESEND_API_KEY`, `EMAIL_LINK_SECRET` (`openssl rand -hex 32`, le même partout ; s'il change, les anciens liens de désinscription ne marchent plus), optionnel `EMAIL_FROM` / `EMAIL_REPLY_TO`.
+- [ ] Tant que `RESEND_API_KEY` est absent, les emails sont seulement écrits dans les logs (adresse masquée) : rien n'est envoyé.
+- [ ] **Annonce du lancement** : prévoir l'email aux inscrits de la liste d'attente (à écrire au moment du passage en `live`).
+
 ## Plateformes d'affiliation (clés API)
 
 - [x] Awin : compte éditeur actif (3183134). Candidatures envoyées : Polo Motorrad DE et CH, TTW Offroad, g-lab, moto24.

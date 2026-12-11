@@ -211,6 +211,24 @@ export function rankOffers<T extends RankableOffer>(offers: T[], now: Date, stal
   return withBucket;
 }
 
+/**
+ * Meilleur prix total livré dans chaque pays (offres en stock et fraîches), du moins cher au plus cher.
+ * Les pays sans offre livrable sont absents.
+ */
+export function bestByMarket<T extends RankableOffer & MarketMerchant>(
+  offers: T[],
+  markets: readonly string[],
+  now: Date,
+  staleHours = DEFAULT_STALE_HOURS,
+): { market: string; best: RankedOffer<T> }[] {
+  const out: { market: string; best: RankedOffer<T> }[] = [];
+  for (const market of markets) {
+    const best = bestOffer(offersForMarket(offers, market), now, staleHours);
+    if (best) out.push({ market, best });
+  }
+  return out.sort((a, b) => a.best.totalCents - b.best.totalCents);
+}
+
 /** Meilleure offre affichable (en stock et fraîche), ou null. */
 export function bestOffer<T extends RankableOffer>(offers: T[], now: Date, staleHours = DEFAULT_STALE_HOURS) {
   return rankOffers(offers, now, staleHours).find((r) => r.bucket === "eligible") ?? null;

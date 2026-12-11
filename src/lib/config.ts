@@ -38,6 +38,8 @@ const schema = z.object({
   // Secrets internes
   CRON_SECRET: z.string().min(16).default("dev-cron-secret-change-me"),
   REVALIDATE_SECRET: z.string().min(16).default("dev-revalidate-secret-change-me"),
+  /** Signe les liens des emails (confirmer, se désinscrire). Obligatoire dès que RESEND_API_KEY est défini. */
+  EMAIL_LINK_SECRET: z.string().min(32).optional(),
 
   // Fraîcheur & anomalies
   OFFER_STALE_HOURS: z.coerce.number().positive().default(24),
@@ -68,6 +70,11 @@ const schema = z.object({
   TRADEDOUBLER_ORGANIZATION_ID: optionalString,
   RAKUTEN_API_TOKEN: optionalString,
   RAKUTEN_SID: optionalString,
+
+  // Emails (alertes prix, liste d'attente). Sans clé : les emails sont écrits dans les logs (mock).
+  RESEND_API_KEY: optionalString,
+  EMAIL_FROM: z.string().default("Ridopti <alertes@ridopti.fr>"),
+  EMAIL_REPLY_TO: z.string().default("contact@ridopti.fr"),
 
   // Analytics (chargé uniquement après consentement)
   NEXT_PUBLIC_ANALYTICS_DOMAIN: optionalString,

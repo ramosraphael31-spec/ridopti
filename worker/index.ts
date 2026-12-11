@@ -13,6 +13,7 @@ process.env.RIDOPTI_WORKER = "1";
 
 import { getConfig } from "../src/lib/config";
 import { closeDb, getDb } from "../src/lib/db";
+import { checkAlerts, purgeUnconfirmed } from "../src/lib/alerts/service";
 import { reconcileCommissions } from "../src/lib/commissions/reconcile";
 import { claimNextRun, enqueueDueRuns, executeRun, failStuckRuns } from "../src/lib/import/queue";
 import { notifyRevalidate } from "../src/lib/import/revalidate";
@@ -22,6 +23,7 @@ const db = getDb();
 const once = process.argv.includes("--once");
 let stopping = false;
 let lastReconcile = 0;
+let lastAlertCheck = 0;
 
 process.on("SIGTERM", () => (stopping = true));
 process.on("SIGINT", () => (stopping = true));
@@ -57,11 +59,18 @@ async function tick() {
     const queued = await enqueueDueRuns(db, new Date(), "worker");
     if (queued.length) log(`+ ${queued.length} job(s) planifié(s)`, queued);
   }
-  await drainQueue();
+  const imported = await drainQueue();
+  // Alertes prix : après chaque série d'imports, et au moins toutes les heures (fraîcheur des offres).
+  if (imported || Date.now() - lastAlertCheck > 3_600_000) {
+    lastAlertCheck = Date.now();
+    const r = await checkAlerts(db);
+    if (r.checked) log("alertes prix", r);
+  }
   if (Date.now() - lastReconcile > 6 * 3_600_000) {
     lastReconcile = Date.now();
     const r = await reconcileCommissions(db);
     log("commissions", r);
+    await purgeUnconfirmed(db);
   }
 }
 

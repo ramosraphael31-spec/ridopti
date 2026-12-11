@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ContactEmail } from "@/components/editorial";
 import { Field, LegalPage } from "@/components/legal-page";
+import { databaseConfigured } from "@/lib/db/available";
 import { isPrelaunch, legalInfo } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Politique de confidentialité et cookies", alternates: { canonical: "/confidentialite" } };
@@ -9,8 +10,9 @@ export default function PrivacyPage() {
   const l = legalInfo();
   const prelaunch = isPrelaunch();
   const analytics = !!process.env.NEXT_PUBLIC_ANALYTICS_SCRIPT;
+  const emails = databaseConfigured();
   return (
-    <LegalPage title="Confidentialité & cookies" updated="9 décembre 2026">
+    <LegalPage title="Confidentialité & cookies" updated="11 décembre 2026">
       <p>
         Cette politique explique quelles données Ridopti traite, pourquoi, combien de temps, et comment exercer tes droits,
         conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés.
@@ -45,6 +47,14 @@ export default function PrivacyPage() {
             </li>
           </>
         )}
+        {emails && (
+          <li>
+            <strong>Alertes prix et liste d&apos;attente du lancement</strong> (adresse email ; pour une alerte : produit, taille, pays
+            de livraison et prix cible) : pour t&apos;envoyer les emails demandés. Rien n&apos;est envoyé avant que tu confirmes ton
+            adresse par le lien reçu. Base légale : consentement, retirable à tout moment par le lien de désinscription présent dans
+            chaque email. Conservation : jusqu&apos;à ta désinscription ; une demande jamais confirmée est supprimée au bout de 30 jours.
+          </li>
+        )}
         {analytics && (
           <li>
             <strong>Mesure d&apos;audience</strong> : statistiques de fréquentation, uniquement si tu l&apos;acceptes dans le bandeau
@@ -76,12 +86,13 @@ export default function PrivacyPage() {
       <h2>Destinataires et sous-traitants</h2>
       <p>
         Les données ne sont accessibles qu&apos;à l&apos;éditeur et à ses sous-traitants techniques : Vercel (hébergement)
-        {!prelaunch && <>, Supabase (base de données, hébergée dans l&apos;UE)</>}, et le fournisseur de messagerie utilisé pour
+        {(!prelaunch || emails) && <>, Supabase (base de données, hébergée dans l&apos;UE)</>}
+        {emails && <>, Resend (envoi des emails d&apos;alerte et de confirmation)</>}, et le fournisseur de messagerie utilisé pour
         répondre à tes emails.
       </p>
       <h2>Transferts hors de l&apos;Union européenne</h2>
       <p>
-        Vercel est une société américaine. Les transferts éventuels de données vers les États-Unis sont encadrés par les garanties
+        Vercel{emails && <> et Resend</>} {emails ? "sont des sociétés américaines" : "est une société américaine"}. Les transferts éventuels de données vers les États-Unis sont encadrés par les garanties
         prévues par le RGPD (Data Privacy Framework ou clauses contractuelles types de la Commission européenne).
       </p>
 

@@ -8,5 +8,7 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["tests/**/*.test.ts"],
+    // Les tests d'intégration vident et recréent la même base : jamais en parallèle.
+    fileParallelism: !process.env.TEST_DATABASE_URL,
   },
 });

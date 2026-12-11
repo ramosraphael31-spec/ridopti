@@ -7,6 +7,7 @@ import { ListingExplorer } from "@/components/listing-explorer";
 import { findListing, LISTING_PAGES } from "@/lib/categories";
 import { formatPrice } from "@/lib/money";
 import { getListing } from "@/lib/queries/catalog";
+import { BUDGETS, budgetPath } from "@/lib/seo-pages";
 
 export function generateStaticParams() {
   if (isPrelaunch()) return [{ section: LISTING_PAGES[0].slug }];
@@ -41,6 +42,15 @@ export default async function ListingPage({ params }: PageProps<"/[section]">) {
       <header className="space-y-2">
         <h1 className="font-display text-3xl font-extrabold uppercase leading-tight sm:text-4xl">{listing.h1}</h1>
         <p className="text-asphalt-300">{listing.intro}</p>
+        {!listing.type && (
+          <nav aria-label="Par budget" className="no-scrollbar flex gap-2 overflow-x-auto">
+            {BUDGETS[listing.category].map((b) => (
+              <Link key={b} href={budgetPath(listing.category, b)} className="shrink-0 rounded-full border border-asphalt-700 px-3 py-1 text-sm text-asphalt-300 hover:text-asphalt-100">
+                Moins de {b}&nbsp;€
+              </Link>
+            ))}
+          </nav>
+        )}
         {siblings.length > 0 && (
           <nav aria-label="Sous-catégories" className="no-scrollbar flex gap-2 overflow-x-auto">
             {siblings.map((s) => (

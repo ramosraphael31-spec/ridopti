@@ -294,3 +294,49 @@ export type Product = typeof products.$inferSelect;
 export type Variant = typeof variants.$inferSelect;
 export type Offer = typeof offers.$inferSelect;
 export type FeedRun = typeof feedRuns.$inferSelect;
+
+/**
+ * Alertes prix (double opt-in). L'email n'est actif qu'après clic sur le lien de confirmation.
+ * Les liens des emails sont signés (HMAC, voir lib/alerts/tokens.ts) : aucun jeton en base.
+ */
+export const priceAlerts = pgTable(
+  "price_alerts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    email: text("email").notNull(),
+    productId: uuid("product_id")
+      .notNull()
+      .references(() => products.id, { onDelete: "cascade" }),
+    /** null = toutes tailles. */
+    size: text("size"),
+    /** Pays de livraison du visiteur (FR, BE, CH, ES, DE, IT). */
+    market: text("market").notNull().default("FR"),
+    targetCents: integer("target_cents").notNull(),
+    status: text("status").notNull().default("pending"), // pending | active | unsubscribed
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    confirmedAt: timestamp("confirmed_at", { withTimezone: true }),
+    unsubscribedAt: timestamp("unsubscribed_at", { withTimezone: true }),
+    lastNotifiedAt: timestamp("last_notified_at", { withTimezone: true }),
+    lastNotifiedTotalCents: integer("last_notified_total_cents"),
+  },
+  (t) => [
+    index("price_alerts_active_idx").on(t.status, t.productId),
+    index("price_alerts_email_idx").on(t.email),
+  ],
+);
+
+/** Inscrits « prévenez-moi au lancement » (double opt-in, même principe que les alertes). */
+export const launchSubscribers = pgTable(
+  "launch_subscribers",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    email: text("email").notNull(),
+    status: text("status").notNull().default("pending"), // pending | active | unsubscribed
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    confirmedAt: timestamp("confirmed_at", { withTimezone: true }),
+    unsubscribedAt: timestamp("unsubscribed_at", { withTimezone: true }),
+  },
+  (t) => [uniqueIndex("launch_subscribers_email_idx").on(t.email)],
+);
+
+export type PriceAlert = typeof priceAlerts.$inferSelect;

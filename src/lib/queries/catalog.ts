@@ -111,6 +111,16 @@ export async function getBrands() {
   return [...rows];
 }
 
+/** Nombre de produits par marque et catégorie (pages marque × catégorie, sitemap). */
+export async function getBrandCategoryCounts() {
+  "use cache";
+  cacheTag(CATALOG_TAG);
+  cacheLife("hours");
+  const rows = await getDb().execute<{ brand: string; brandSlug: string; category: string; count: number }>(sql`
+    SELECT brand, brand_slug AS "brandSlug", category, COUNT(*)::int AS count FROM products GROUP BY brand, brand_slug, category ORDER BY brand, category`);
+  return [...rows];
+}
+
 export interface PriceDrop extends ProductSummary {
   previousTotalCents: number;
   dropRatio: number;

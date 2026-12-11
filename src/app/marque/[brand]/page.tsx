@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { isPrelaunch } from "@/lib/site";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CATEGORIES } from "@/lib/categories";
+import { brandCategoryPath } from "@/lib/seo-pages";
 import { RankingDisclosure } from "@/components/disclosure";
 import { ListingExplorer } from "@/components/listing-explorer";
 import { getBrandProducts, getBrands } from "@/lib/queries/catalog";
@@ -32,6 +35,7 @@ export default async function BrandPage({ params }: PageProps<"/marque/[brand]">
   const products = await getBrandProducts(brand);
   if (!products.length) notFound();
   const name = products[0].brand;
+  const categories = CATEGORIES.filter((c) => products.some((p) => p.category === c.id));
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-4 py-6">
       <header>
@@ -40,6 +44,15 @@ export default async function BrandPage({ params }: PageProps<"/marque/[brand]">
         <p className="text-asphalt-300">
           {products.length} équipement{products.length > 1 ? "s" : ""} {name} comparé{products.length > 1 ? "s" : ""}, prix total livré.
         </p>
+        {categories.length > 1 && (
+          <nav aria-label="Par catégorie" className="no-scrollbar mt-3 flex gap-2 overflow-x-auto">
+            {categories.map((c) => (
+              <Link key={c.id} href={brandCategoryPath(brand, c.id)} className="shrink-0 rounded-full bg-asphalt-850 px-3 py-1 text-sm text-asphalt-300 hover:text-asphalt-100">
+                {c.plural} {name}
+              </Link>
+            ))}
+          </nav>
+        )}
       </header>
       <RankingDisclosure />
       <ListingExplorer products={products} showHomologation />

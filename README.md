@@ -148,6 +148,13 @@ Les étapes 1 à 3 ci-dessous servent au passage en `live`.
 - **Fly.io / Docker** : `docker build -f Dockerfile.worker -t ridopti-worker .` puis déploiement.
 - Variables : `DATABASE_URL` (connexion **directe/session**, pas le pooler transaction), `NEXT_PUBLIC_SITE_URL`, `REVALIDATE_SECRET`, `FEEDS_USE_FIXTURES=false`, et les clés des plateformes.
 - Une seule instance suffit. Plusieurs instances sont sans danger grâce à `SKIP LOCKED`.
+- Le worker vérifie aussi les alertes prix après chaque import (et toutes les heures), et purge les inscriptions non confirmées au bout de 30 jours.
+
+### 4. Emails (alertes prix + liste d'attente)
+
+1. Compte **Resend**, domaine `ridopti.fr` ajouté, enregistrements SPF/DKIM copiés dans la zone DNS OVH, domaine vérifié.
+2. Vercel **et** worker : `RESEND_API_KEY`, `EMAIL_LINK_SECRET` (`openssl rand -hex 32`, identique des deux côtés), optionnel `EMAIL_FROM`, `EMAIL_REPLY_TO`.
+3. Double opt-in : rien n'est envoyé avant la confirmation par lien. Chaque email porte un lien de désinscription en un clic (`List-Unsubscribe`).
 
 ## Checklist de mise en production
 

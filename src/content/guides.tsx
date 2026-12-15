@@ -397,6 +397,352 @@ export const GUIDES: Guide[] = [
       </>
     ),
   },
+  {
+    slug: "pantalon-moto-comment-choisir",
+    title: "Pantalon moto : norme EN 17092, genouillères et bon choix",
+    short: "Bien choisir son pantalon moto",
+    description:
+      "Jean moto, pantalon textile ou cuir : la norme EN 17092, les genouillères EN 1621-1, la loi pays par pays et l'essayage en position de conduite.",
+    category: "Pantalons",
+    minutes: 5,
+    updated: "2026-12-15",
+    keyPoints: [
+      "Obligatoire en Belgique (pantalon long), facultatif ailleurs.",
+      "Les jambes et les genoux touchent souvent le sol en premier : un jean de ville se déchire en quelques mètres.",
+      "Cherche la classe EN 17092 sur l'étiquette, comme pour un blouson.",
+      "Les genouillères doivent rester sur le genou en position de conduite.",
+    ],
+    body: () => (
+      <>
+        <p>
+          On soigne souvent le haut et on oublie le bas. Pourtant, en cas de glissade, les hanches, les genoux et les tibias
+          frottent sur le bitume. Un jean de ville n&apos;y résiste pas longtemps.
+        </p>
+        <CountryLaw item="pantalon" />
+        <h2>La norme EN 17092, comme pour le blouson</h2>
+        <p>
+          Un pantalon moto certifié porte une classe <strong>AAA</strong>, <strong>AA</strong>, <strong>A</strong>,{" "}
+          <strong>B</strong> ou <strong>C</strong>. Les classes sont les mêmes que pour les blousons (voir notre{" "}
+          <Link href="/guides/blouson-moto-norme-en-17092">guide blouson</Link>). Un pantalon de classe B n&apos;a pas de
+          protections d&apos;impact exigées : il faut alors y ajouter des genouillères certifiées.
+        </p>
+        <h2>Les protections</h2>
+        <ul>
+          <li>
+            <strong>Genouillères</strong> certifiées <strong>EN 1621-1</strong>, niveau 1 ou 2. Beaucoup de pantalons permettent de
+            régler leur hauteur : c&apos;est un vrai plus.
+          </li>
+          <li>
+            <strong>Hanches</strong> : souvent en option, avec des poches prévues. Utile, car la hanche touche le sol dans
+            beaucoup de chutes.
+          </li>
+        </ul>
+        <h2>Jean, textile ou cuir ?</h2>
+        <ul>
+          <li>
+            <strong>Jean moto</strong> : look civil, renforts en fibres résistantes. Vérifie la classe sur l&apos;étiquette : les
+            niveaux varient beaucoup d&apos;un modèle à l&apos;autre.
+          </li>
+          <li>
+            <strong>Textile</strong> : polyvalent, souvent avec membrane imperméable et doublure amovible. Le bon choix pour rouler
+            toute l&apos;année.
+          </li>
+          <li>
+            <strong>Cuir</strong> : très résistant à l&apos;abrasion, idéal pour le sportif, souvent associé à un blouson cuir par
+            un zip de liaison.
+          </li>
+        </ul>
+        <h2>L&apos;essayage</h2>
+        <ul>
+          <li>Assieds-toi en position de conduite : le bas ne doit pas remonter au-dessus de la botte.</li>
+          <li>Les genouillères doivent couvrir le genou plié, pas le haut du tibia.</li>
+          <li>
+            Un <strong>zip de liaison</strong> avec ton blouson évite que le blouson remonte en cas de glissade. Vérifie la
+            compatibilité : souvent, il ne marche qu&apos;entre deux vêtements de la même marque.
+          </li>
+          <li>Prévois de la place pour une couche thermique si tu roules l&apos;hiver.</li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    slug: "intercom-moto-comment-choisir",
+    title: "Intercom moto : ce que dit la loi et comment le choisir",
+    short: "Choisir son intercom moto",
+    description:
+      "Kit mains libres et intercom moto : ce que la loi française autorise, Bluetooth ou mesh, nombre de motards connectés, autonomie et compatibilité avec ton casque.",
+    category: "Intercoms",
+    minutes: 5,
+    updated: "2026-12-15",
+    keyPoints: [
+      "En France, les écouteurs et oreillettes sont interdits en conduisant ; un système intégré au casque reste autorisé.",
+      "Bluetooth pour rouler à deux, mesh pour rouler en groupe.",
+      "Vérifie que ton casque a un emplacement prévu pour les haut-parleurs.",
+      "Un appel ou un GPS se gère à la voix ou avec des gros boutons, jamais en lâchant le guidon longtemps.",
+    ],
+    body: () => (
+      <>
+        <p>
+          Un intercom sert à parler à ton passager ou au reste du groupe, à suivre les consignes du GPS et à prendre un appel
+          sans t&apos;arrêter. Avant de comparer les modèles, un point de loi.
+        </p>
+        <h2>Ce que dit la loi en France</h2>
+        <p>
+          Depuis le <strong>1er juillet 2015</strong>, l&apos;article R412-6-1 du Code de la route interdit en conduisant tout
+          dispositif porté à l&apos;oreille : écouteurs, oreillettes, casques audio, avec ou sans fil. L&apos;amende est de 135 €
+          avec un retrait de 3 points. Les systèmes <strong>intégrés au casque</strong>, dont les haut-parleurs sont logés dans la
+          coque et pas dans l&apos;oreille, restent autorisés. Dans les autres pays, les règles diffèrent : renseigne-toi avant de
+          partir.
+        </p>
+        <h2>Bluetooth ou mesh ?</h2>
+        <ul>
+          <li>
+            <strong>Bluetooth</strong> : la liaison classique, de téléphone à casque et de casque à casque. Parfait pour rouler en
+            duo, avec un passager ou un autre motard.
+          </li>
+          <li>
+            <strong>Mesh</strong> : les intercoms forment un réseau. Si un motard décroche, les autres restent connectés. C&apos;est
+            la technologie à choisir pour rouler en groupe.
+          </li>
+        </ul>
+        <p>
+          Attention : deux marques différentes ne communiquent pas toujours bien entre elles, surtout en mesh. Si tu roules avec
+          des amis, regarde ce qu&apos;ils utilisent.
+        </p>
+        <h2>Les critères qui comptent</h2>
+        <ul>
+          <li>
+            <strong>Portée</strong> : les chiffres annoncés sont mesurés en terrain dégagé. En ville ou en virages, compte
+            nettement moins.
+          </li>
+          <li>
+            <strong>Autonomie</strong> : vérifie qu&apos;elle couvre une journée de route, et qu&apos;on peut recharger en roulant.
+          </li>
+          <li>
+            <strong>Qualité audio</strong> : sur autoroute, le bruit du vent couvre les petits haut-parleurs. Des haut-parleurs plus
+            grands, souvent vendus en option, font la différence.
+          </li>
+          <li>
+            <strong>Commandes</strong> : gros boutons ou molette utilisables avec des gants d&apos;hiver, commande vocale pour ne
+            pas lâcher le guidon.
+          </li>
+          <li>
+            <strong>Fixation</strong> : pince ou adhésif. Certains casques ont un logement prévu pour un intercom de la même marque,
+            plus propre et plus aérodynamique.
+          </li>
+        </ul>
+        <h2>Pack duo</h2>
+        <p>
+          Pour rouler avec un passager, le pack de deux intercoms coûte généralement moins cher que deux unités achetées
+          séparément. Pense aussi au{" "}
+          <Link href="/guides/equiper-son-passager-moto">guide pour équiper ton passager</Link>.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: "taille-equipement-moto-guide-des-mesures",
+    title: "Taille d'équipement moto : comment prendre tes mesures",
+    short: "Trouver sa taille : guide des mesures",
+    description:
+      "Tour de tête, tour de poitrine, tour de taille, entrejambe, tour de main, pointure : comment te mesurer pour commander casque, blouson, pantalon, gants et bottes à la bonne taille.",
+    category: "Tailles",
+    minutes: 5,
+    updated: "2026-12-15",
+    keyPoints: [
+      "Mesure-toi au mètre ruban, en sous-vêtements ou en tenue légère.",
+      "Les grilles changent d'une marque à l'autre : compare toujours tes mesures, pas ta taille habituelle.",
+      "Un équipement moto se juge en position de conduite, pas debout devant le miroir.",
+      "Garde tes mesures dans ton téléphone : tu commanderas plus vite et tu feras moins de retours.",
+    ],
+    body: () => (
+      <>
+        <p>
+          Commander en ligne fait économiser, à condition de ne pas se tromper de taille. Un mètre ruban et cinq minutes
+          suffisent. Fais-toi aider pour les mesures du dos et des bras.
+        </p>
+        <h2>Casque : le tour de tête</h2>
+        <p>
+          Passe le mètre ruban juste au-dessus des sourcils et des oreilles, à l&apos;endroit le plus large de l&apos;arrière du
+          crâne. Note le résultat en centimètres et compare-le à la grille du fabricant. Tous les détails dans notre{" "}
+          <Link href="/guides/comment-choisir-son-casque-moto">guide casque</Link>.
+        </p>
+        <h2>Blouson : poitrine, taille et bras</h2>
+        <ul>
+          <li><strong>Tour de poitrine</strong> : sous les aisselles, au plus large, bras le long du corps.</li>
+          <li><strong>Tour de taille</strong> : au niveau du nombril.</li>
+          <li><strong>Longueur de bras</strong> : de la base de la nuque à l&apos;épaule, puis jusqu&apos;au poignet, bras légèrement plié.</li>
+        </ul>
+        <p>Si tu hésites entre deux tailles, pense à la couche chaude que tu porteras dessous en hiver.</p>
+        <h2>Pantalon : taille et entrejambe</h2>
+        <ul>
+          <li><strong>Tour de taille</strong> : là où tu portes ton pantalon.</li>
+          <li><strong>Tour de bassin</strong> : au plus large des hanches.</li>
+          <li><strong>Entrejambe</strong> : de l&apos;entrejambe au sol, pieds nus. Assis sur la moto, la jambe remonte : un peu de longueur en plus n&apos;est pas un défaut.</li>
+        </ul>
+        <h2>Gants : le tour de main</h2>
+        <p>
+          Mesure le tour de ta main au niveau des jointures, pouce exclu, sur ta main dominante. Certaines marques demandent aussi
+          la longueur, du poignet au bout du majeur.
+        </p>
+        <h2>Bottes : la pointure, et le mollet</h2>
+        <p>
+          Les pointures varient entre marques. Mesure ton pied du talon au bout du plus long orteil, en fin de journée, avec tes
+          chaussettes moto. Pour des bottes hautes, mesure aussi ton tour de mollet.
+        </p>
+        <h2>Dorsale : la longueur du dos</h2>
+        <p>
+          Assis en position de conduite, mesure du bas de la nuque au haut du bassin. Voir notre{" "}
+          <Link href="/guides/dorsale-moto-airbag-niveaux-de-protection">guide dorsale</Link>.
+        </p>
+        <h2>À la réception</h2>
+        <ul>
+          <li>Essaie tout ensemble : blouson, pantalon, gants, bottes, casque.</li>
+          <li>Mets-toi en position de conduite : bras tendus, genoux pliés. Rien ne doit tirer ni remonter.</li>
+          <li>Ne coupe pas les étiquettes avant d&apos;être sûr : la plupart des marchands n&apos;acceptent les retours que sur des articles intacts.</li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    slug: "rouler-moto-sous-la-pluie-equipement",
+    title: "Rouler à moto sous la pluie : l'équipement qui garde au sec",
+    short: "S'équiper pour la pluie",
+    description:
+      "Membrane imperméable ou combinaison de pluie, gants, bottes, visière anti-buée et visibilité : comment s'équiper pour rouler à moto sous la pluie.",
+    category: "Pluie",
+    minutes: 5,
+    updated: "2026-12-15",
+    keyPoints: [
+      "« Déperlant » n'est pas « imperméable » : seule une membrane ou un vêtement de pluie arrête l'eau.",
+      "La norme EN 17092 mesure la protection, pas l'imperméabilité.",
+      "Les mains, les pieds et la visière sont les premiers points faibles.",
+      "Sous la pluie, être vu compte autant que rester au sec.",
+    ],
+    body: () => (
+      <>
+        <p>
+          Rouler mouillé, c&apos;est avoir froid, perdre en concentration et en réflexes. Bonne nouvelle : avec le bon
+          équipement, on reste au sec même après une heure d&apos;averse.
+        </p>
+        <h2>Deux stratégies</h2>
+        <ul>
+          <li>
+            <strong>Membrane intégrée</strong> : le blouson et le pantalon ont une membrane imperméable et respirante. Rien à
+            enfiler au bord de la route. Le tissu extérieur peut se gorger d&apos;eau et rester lourd et froid.
+          </li>
+          <li>
+            <strong>Vêtement de pluie par-dessus</strong> : combinaison une pièce ou ensemble veste et pantalon, enfilé sur ton
+            équipement. Très efficace et peu cher, mais il faut s&apos;arrêter pour le mettre.
+          </li>
+        </ul>
+        <p>
+          Les mots ont un sens : <strong>déperlant</strong> veut dire que l&apos;eau perle à la surface, pas qu&apos;elle ne
+          passe pas. La norme EN 17092 ne teste pas l&apos;imperméabilité : fie-toi à la description de la membrane et aux avis
+          d&apos;utilisateurs.
+        </p>
+        <h2>Les points faibles</h2>
+        <ul>
+          <li>
+            <strong>Mains</strong> : des gants d&apos;hiver à membrane, ou des sur-gants de pluie. Glisse la manchette sous la manche
+            pour que l&apos;eau ne coule pas dedans (voir notre <Link href="/guides/gants-moto-obligatoires-comment-choisir">guide gants</Link>).
+          </li>
+          <li>
+            <strong>Pieds</strong> : des bottes à membrane, ou des couvre-bottes. Le bas du pantalon doit passer par-dessus la
+            botte.
+          </li>
+          <li>
+            <strong>Cou</strong> : un tour de cou évite que l&apos;eau coule le long du dos.
+          </li>
+          <li>
+            <strong>Visière</strong> : un écran Pinlock anti-buée, et un traitement hydrophobe sur l&apos;extérieur pour que les
+            gouttes glissent.
+          </li>
+        </ul>
+        <h2>Être vu</h2>
+        <p>
+          Sous la pluie, les automobilistes te voient moins bien. Préfère un vêtement de pluie jaune ou orange fluo, avec des
+          bandes réfléchissantes. Allume tes feux de croisement, même de jour.
+        </p>
+        <h2>Après la pluie</h2>
+        <ul>
+          <li>Fais sécher ton équipement à température ambiante, jamais sur un radiateur : le cuir durcit et les membranes s&apos;abîment.</li>
+          <li>Rembourre les bottes et les gants de papier journal pour qu&apos;ils sèchent plus vite.</li>
+          <li>Ravive le traitement déperlant de temps en temps avec un spray adapté.</li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    slug: "equiper-son-passager-moto",
+    title: "Passager moto : la loi et l'équipement à prévoir",
+    short: "Équiper son passager",
+    description:
+      "Casque, gants et protections du passager, règles pour les enfants, poignées et repose-pieds : comment équiper ton passager à moto, pays par pays.",
+    category: "Passager",
+    minutes: 5,
+    updated: "2026-12-15",
+    keyPoints: [
+      "La loi s'applique au passager comme au conducteur : casque partout, gants en France et en Belgique.",
+      "En France, un enfant de moins de 5 ans doit être installé dans un siège adapté avec système de retenue.",
+      "Le passager doit pouvoir poser les pieds sur les repose-pieds.",
+      "Un casque trop grand « pour qu'il serve plus longtemps » ne protège pas.",
+    ],
+    body: () => (
+      <>
+        <p>
+          Le passager subit la chute sans la voir venir et sans pouvoir l&apos;anticiper. Il mérite le même équipement que le
+          conducteur, pas les restes du garage.
+        </p>
+        <h2>Ce que dit la loi selon le pays</h2>
+        <p>Les obligations d&apos;équipement valent pour le passager comme pour le conducteur.</p>
+        <h3>Casque</h3>
+        <CountryLaw item="casque" />
+        <h3>Gants</h3>
+        <CountryLaw item="gants" />
+        <p>
+          En Belgique, la veste, le pantalon long et les bottes sont aussi obligatoires pour le passager (voir notre{" "}
+          <Link href="/guides/equipement-moto-obligatoire-par-pays">guide de la loi pays par pays</Link>).
+        </p>
+        <h2>Les enfants</h2>
+        <p>
+          En France, le Code de la route ne fixe pas d&apos;âge minimum pour être passager. Mais l&apos;article R431-11 impose
+          qu&apos;un enfant de <strong>moins de 5 ans</strong> soit installé dans un <strong>siège adapté</strong> avec un système
+          de retenue et des repose-pieds à sa taille. Au-delà, l&apos;enfant doit pouvoir atteindre les repose-pieds et se tenir
+          seul. Dans les autres pays, vérifie les règles avant de partir.
+        </p>
+        <ul>
+          <li>Un casque homologué <strong>à sa taille</strong> : un casque trop grand bouge et ne protège pas.</li>
+          <li>Des gants, des vêtements couvrants et des chaussures montantes.</li>
+          <li>Des trajets courts au début : un enfant se fatigue vite et peut s&apos;endormir.</li>
+        </ul>
+        <h2>L&apos;équipement du passager adulte</h2>
+        <ul>
+          <li>
+            <strong>Casque</strong> : bien ajusté, avec un écran. Voir notre{" "}
+            <Link href="/guides/comment-choisir-son-casque-moto">guide casque</Link>.
+          </li>
+          <li>
+            <strong>Blouson et pantalon</strong> : certifiés EN 17092, avec protections. Le passager est souvent assis plus haut,
+            donc plus exposé au vent et au froid.
+          </li>
+          <li>
+            <strong>Bottes</strong> : montantes, qui protègent la cheville. Pas de lacets qui pendent près de la chaîne.
+          </li>
+          <li>
+            <strong>Intercom</strong> : pratique pour se prévenir d&apos;un arrêt ou d&apos;un inconfort (voir notre{" "}
+            <Link href="/guides/intercom-moto-comment-choisir">guide intercom</Link>).
+          </li>
+        </ul>
+        <h2>Sur la moto</h2>
+        <ul>
+          <li>Le passager monte et descend quand le conducteur le lui dit, moto stabilisée.</li>
+          <li>Il se tient aux poignées ou à la taille du conducteur, et suit l&apos;inclinaison sans se pencher à l&apos;opposé.</li>
+          <li>Pense à adapter la précharge de l&apos;amortisseur et la pression des pneus : le manuel de ta moto donne les réglages.</li>
+        </ul>
+      </>
+    ),
+  },
 ];
 
 export function findGuide(slug: string) {

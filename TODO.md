@@ -12,7 +12,7 @@ Tout ce qui bloquait a été **mocké** pour que le MVP tourne de bout en bout. 
 - [ ] **Compte admin Supabase** : créer l'utilisateur et définir `ADMIN_EMAIL`.
 - [ ] ⚠️ **RAPPEL : passer Vercel en plan Pro (≈ 20 $/mois) AVANT d'activer `SITE_MODE=live`.** Hobby suffit pour la vitrine (aucun revenu), mais il interdit l'usage commercial : dès qu'un lien d'affiliation peut rapporter, il faut le Pro.
 - [x] **Vitrine « bientôt disponible »** (`SITE_MODE=prelaunch`, par défaut) : 5 guides d'achat, méthode, espace marchands, contact, pages légales. Les marchands de démo ne sont jamais exposés dans ce mode.
-- [ ] **Plus de guides** (objectif 10) : pantalons, intercoms, tailles, équipement pluie, passager…
+- [x] **11 guides** : pantalon, intercom, tailles, pluie et passager ajoutés le 15/12/2026. À relire par toi (notamment la loi intercom en France et le passager enfant, R431-11).
 
 ## Alertes prix et liste d'attente (code prêt, à activer)
 

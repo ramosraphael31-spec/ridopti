@@ -15,7 +15,7 @@ export function PageHeader({ eyebrow, title, intro }: { eyebrow?: string; title:
 
 /** Typographie des contenus longs (guides, pages institutionnelles). */
 export const proseCls =
-  "space-y-4 leading-relaxed text-asphalt-300 [&_a]:text-asphalt-100 [&_a]:underline [&_a]:decoration-best/60 [&_a]:underline-offset-4 hover:[&_a]:decoration-best [&_h2]:pt-6 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:uppercase [&_h2]:tracking-wide [&_h2]:text-asphalt-100 [&_li]:pl-1 [&_strong]:font-semibold [&_strong]:text-asphalt-100 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_li::marker]:text-best-text";
+  "space-y-4 leading-relaxed text-asphalt-300 [&_a]:text-asphalt-100 [&_a]:underline [&_a]:decoration-best/60 [&_a]:underline-offset-4 hover:[&_a]:decoration-best [&_h2]:pt-6 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:uppercase [&_h2]:tracking-wide [&_h2]:text-asphalt-100 [&_h3]:pt-2 [&_h3]:font-display [&_h3]:text-lg [&_h3]:font-bold [&_h3]:uppercase [&_h3]:text-asphalt-100 [&_li]:pl-1 [&_strong]:font-semibold [&_strong]:text-asphalt-100 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_li::marker]:text-best-text";
 
 export function Prose({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`${proseCls} ${className}`}>{children}</div>;
